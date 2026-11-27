@@ -59,6 +59,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .sec-t small{font-size:12px;color:var(--ink-3)}
 .card{background:var(--surface);border-radius:20px;padding:16px;display:grid;gap:12px;box-shadow:var(--shadow)}
 .card-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tap{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s ease,box-shadow .12s ease;outline:none}
+.tap:active:not(:has(button:active)){transform:scale(.985)}
+.tap:focus-visible{box-shadow:0 0 0 2px var(--accent)}
+.go{display:inline-flex;align-items:center;gap:8px;color:var(--ink-3);flex:none}
+.slab .go{color:inherit;opacity:.7}
+button.chip{cursor:pointer}
 .sub{font-size:14px;color:var(--ink-2)}
 .link{color:var(--accent-text);font-weight:500;font-size:14px;min-height:32px;padding:0 4px}
 .chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:14px;background:var(--surface);font-size:13px;font-weight:500;color:var(--ink-2);box-shadow:var(--shadow);white-space:nowrap}
@@ -290,6 +296,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .slab-txt{margin:0;font-size:15px;line-height:1.5;color:var(--slab-ink)}
 .slab-txt b{color:var(--slab-accent);font-weight:600}
 .cyc-head{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.slab.tap .cyc-head{grid-template-columns:auto 1fr 18px}
 .mini-ring{display:block}
 .slab .btn-ghost{background:transparent;color:var(--slab-ink);border:1.5px solid var(--slab-2);min-height:44px;border-radius:14px;font-size:15px}
 .btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600}
@@ -550,6 +557,9 @@ function ringSVG(size,big){
   const center=big?`<text class="t2" x="${cx}" y="${cy-30}" text-anchor="middle">Zyklustag</text><text class="t1" x="${cx}" y="${cy+12}" text-anchor="middle">${c.cd}</text><text class="t3 tx-${c.phase}" x="${cx}" y="${cy+36}" text-anchor="middle">${c.overdue?'Periode erwartet':PH[c.phase].n}</text>`:`<text x="${cx}" y="${cy+6}" text-anchor="middle" style="font-family:var(--f-display);font-weight:700;font-size:20px;fill:var(--slab-ink)">${c.cd}</text>`;
   return `<svg class="ring ${big?'':'mini-ring'}" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="Zyklustag ${c.cd} von etwa ${L}, ${PH[c.phase].n}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${big?'var(--surface-2)':'var(--slab-2)'}" stroke-width="${sw}"/>${segs}<circle class="now" cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="${big?9:5}" ${big?'':'style="stroke:var(--slab);fill:var(--slab-ink)"'}/>${center}</svg>`;
 }
+/** Macht ein Element antippbar und führt zu einem Bereich. Knöpfe darin behalten ihre eigene Aktion. */
+function tapTo(tab,label){return ` data-act="tab" data-tab="${tab}" role="link" tabindex="0" aria-label="${esc(label)}"`}
+const goArrow=()=>`<span class="go" aria-hidden="true">${ic('right',18)}</span>`;
 const coach=(t,x)=>`<div class="coach c-${t}"><span>${x}</span></div>`;
 
 /* ============ Screens ============ */
@@ -564,22 +574,22 @@ function vHeute(){
   const info=phInfo(),c=CYC;
   let phaseCard='';
   if(next&&diffD(TODAY,next.s)<=14){
-    phaseCard=`<article class="card"><div class="eyebrow">${diffD(TODAY,next.s)===1?'Morgen':'In '+diffD(TODAY,next.s)+' Tagen'}</div>
+    phaseCard=`<article class="card tap"${tapTo('essen','Essen öffnen')}><div class="card-h"><span class="eyebrow">${diffD(TODAY,next.s)===1?'Morgen':'In '+diffD(TODAY,next.s)+' Tagen'}</span>${goArrow()}</div>
       <div class="mid">${esc(next.n)} ab ${WDL[dO(next.s).getUTCDay()]}, ${dm(next.s)}</div>
       ${nplan&&nplan.targets.t?`<div class="kv"><div><span>Trainingstag</span><b>${nf(nplan.targets.t[0],0)}</b></div><div><span>Ruhetag</span><b>${nf((nplan.targets.r||nplan.targets.t)[0],0)}</b></div><div><span>Eiweiß</span><b>${nf(nplan.targets.t[1],0)} g</b></div></div>`:''}
     </article>`;
   }
   else if(ph&&ph.e&&diffD(TODAY,ph.e)<=10&&diffD(TODAY,ph.e)>=0&&!next){
-    phaseCard=`<article class="card"><div class="eyebrow">${diffD(TODAY,ph.e)===0?'Heute':'In '+diffD(TODAY,ph.e)+' Tagen'}</div><div class="mid">${esc(ph.n)} endet am ${dm(ph.e)}</div><p class="sub" style="margin:0">Danach braucht es ein neues Ziel. Die nächste Phase wird in Code.gs ein.</p></article>`;
+    phaseCard=`<article class="card tap"${tapTo('gewicht','Gewicht öffnen')}><div class="card-h"><span class="eyebrow">${diffD(TODAY,ph.e)===0?'Heute':'In '+diffD(TODAY,ph.e)+' Tagen'}</span>${goArrow()}</div><div class="mid">${esc(ph.n)} endet am ${dm(ph.e)}</div><p class="sub" style="margin:0">Danach braucht es ein neues Ziel. Die nächste Phase wird in Code.gs ein.</p></article>`;
   }
   const typ=S.day.type;
-  const slab=c?`<article class="slab">
-      <div class="cyc-head">${ringSVG(76,false)}<div><div class="eyebrow">Zyklustag ${c.cd}${c.overdue?'':' von etwa '+c.avgLen}</div><h2 class="slab-title" style="font-size:34px">${c.overdue?'Periode erwartet':esc(info.n)}</h2></div></div>
+  const slab=c?`<article class="slab tap"${tapTo('zyklus','Zyklus öffnen')}>
+      <div class="cyc-head">${ringSVG(76,false)}<div><div class="eyebrow">Zyklustag ${c.cd}${c.overdue?'':' von etwa '+c.avgLen}</div><h2 class="slab-title" style="font-size:34px">${c.overdue?'Periode erwartet':esc(info.n)}</h2></div>${goArrow()}</div>
       <p class="slab-txt">${c.water&&c.cd>3?'<b>Wasser-Phase.</b> ':''}${esc(info.w)}</p>
       <div class="daytypes" role="group" aria-label="Was steht heute an?">${Object.keys(TYPES).map(k=>`<button class="${typ===k?'on':''}" data-act="day" data-d="${k}" aria-pressed="${typ===k}">${TYPES[k]}<small>${TYPE_SUB[k]}</small></button>`).join('')}</div>
       ${c.cd>=c.avgLen-4||c.overdue?`<button class="btn btn-slab" data-act="per">${ic('drop',20)}Periode hat heute begonnen</button>`:`<button class="btn btn-ghost" data-act="tab" data-tab="zyklus">Zyklus ansehen ${ic('right',18)}</button>`}
     </article>`
-    :`<article class="slab">
+    :`<article class="slab tap" data-act="perpick" role="button" tabindex="0" aria-label="Periodenbeginn eintragen">
       <div class="eyebrow">Zyklus</div><h2 class="slab-title" style="font-size:34px">Wann hat deine letzte Periode begonnen?</h2>
       <p class="slab-txt">Mit einem Datum erkennt die App, ob ein höherer Wert Wasser ist, und passt Essen und Hinweise an deine Zyklusphase an.</p>
       <div class="daytypes" role="group" aria-label="Was steht heute an?">${Object.keys(TYPES).map(k=>`<button class="${typ===k?'on':''}" data-act="day" data-d="${k}" aria-pressed="${typ===k}">${TYPES[k]}<small>${TYPE_SUB[k]}</small></button>`).join('')}</div>
@@ -591,12 +601,12 @@ function vHeute(){
   return `
   <header class="hdr gut">
     <div class="hdr-row"><div class="eyebrow">${dlong(TODAY)}</div><button class="iconbtn" style="margin:-12px -10px -12px 0" data-act="settings" aria-label="Einstellungen">${ic('gear',22)}</button></div>
-    <div class="hdr-row"><h1 class="h1">Hallo${S.state.name?' '+esc(S.state.name):''}</h1>${ph?`<span class="chip"><i></i>${esc(ph.n)} · Woche ${wk}${wkTot?' von '+wkTot:''}</span>`:''}</div>
+    <div class="hdr-row"><h1 class="h1">Hallo${S.state.name?' '+esc(S.state.name):''}</h1>${ph?`<button class="chip" data-act="tab" data-tab="gewicht" aria-label="${esc(ph.n)}, Woche ${wk}: Gewicht öffnen"><i></i>${esc(ph.n)} · Woche ${wk}${wkTot?' von '+wkTot:''}</button>`:''}</div>
   </header>
   <div class="stack gut">
     ${slab}
-    <article class="card">
-      <div class="card-h"><span class="eyebrow">Gewicht</span><button class="link" data-act="weigh">${w&&w.v!=null?'Ändern':'Eintragen'}</button></div>
+    <article class="card tap"${tapTo('gewicht','Gewicht öffnen')}>
+      <div class="card-h"><span class="eyebrow">Gewicht</span><span class="go"><button class="link" data-act="weigh">${w&&w.v!=null?'Ändern':'Eintragen'}</button>${ic('right',18)}</span></div>
       <div class="wrow">
         <div><div class="big">${w&&w.v!=null?nf(w.v):'?'}<small>kg</small></div>
           <div class="sub">${w&&w.v!=null?(w.src==='eufy'?'von der Waage':'heute'):'noch nicht gewogen'}${tr!=null?' · Trend '+nf(tr)+' kg':''}</div></div>
@@ -609,16 +619,16 @@ function vHeute(){
       <div class="ck">${CHECK.map(([k,l,o])=>`<div class="ck-row"><span>${l}</span><div class="ck-seg" role="group" aria-label="${l}">${o.map((t,i)=>`<button class="${S.day.check[k]===i?'on lv'+i:''}" data-act="chk" data-k="${k}" data-v="${i}" aria-pressed="${S.day.check[k]===i}">${t}</button>`).join('')}</div></div>`).join('')}</div>
       ${ct.map(x=>coach(x.t,esc(x.x))).join('')}
     </article>
-    ${fplan?`<article class="card" data-act="tab" data-tab="essen" style="cursor:pointer">
-      <div class="card-h"><span class="eyebrow">Essen · ${TYPES[typ]}</span><span class="link" style="display:grid;place-items:center">Öffnen</span></div>
+    ${fplan?`<article class="card tap"${tapTo('essen','Essen öffnen')}>
+      <div class="card-h"><span class="eyebrow">Essen · ${TYPES[typ]}</span>${goArrow()}</div>
       <div class="wrow" style="align-items:baseline"><div class="big">${nf(ft.ea[0],0)}<small>von ${nf(tg[0],0)} kcal</small></div><div class="sub">${ft.n} von ${ft.tot} Mahlzeiten</div></div>
       <div class="kbar"><i class="pl" style="width:${Math.min(100,ft.pl[0]/(tg[0]||1)*100)}%"></i><i class="ea" style="width:${Math.min(100,ft.ea[0]/(tg[0]||1)*100)}%"></i></div>
       ${lutealPlus()?`<div class="sub" style="display:flex;gap:8px;align-items:flex-start">${ic('info',18)}<span>Zweite Zyklushälfte: bis 150 kcal mehr sind heute okay.</span></div>`:''}
       ${nextSupp?`<div class="sub" style="display:flex;gap:8px;align-items:flex-start">${ic('drop',18)}<span><b style="color:var(--ink);font-weight:600">${esc(nextSupp.time)}:</b> ${nextSupp.items.filter(x=>!S.day.supps[x.id]).map(x=>esc(x.name)).join(', ')}</span></div>`:''}
     </article>`:''}
-    ${massDue?`<article class="card"><div class="card-h"><span class="eyebrow">Maßband</span><button class="link" data-act="mass">Messen</button></div>
+    ${massDue?`<article class="card tap" data-act="mass" role="button" tabindex="0" aria-label="Taille und Hüfte messen"><div class="card-h"><span class="eyebrow">Maßband</span><span class="go"><button class="link" data-act="mass">Messen</button>${ic('right',18)}</span></div>
       <p class="sub" style="margin:0">${lastMass?`Letzte Messung am ${dm(lastMass[0])}: Taille ${lastMass[1]?nf(lastMass[1]):'?'} cm, Hüfte ${lastMass[2]?nf(lastMass[2]):'?'} cm.`:'Einmal pro Woche Taille und Hüfte messen.'} Am besten an Zyklustag 5 bis 10, dann sind die Werte vergleichbar.</p></article>`:''}
-    ${c&&c.peri?`<article class="card">${coach('warn',`${ic('info',18)}${esc(c.peri.t)} Das kann hormonell sein, zum Beispiel der Anfang der Wechseljahre. Sprich das bei deiner Frauenärztin an.`)}</article>`:''}
+    ${c&&c.peri?`<article class="card tap"${tapTo('zyklus','Zyklus öffnen')}>${coach('warn',`${ic('info',18)}${esc(c.peri.t)} Das kann hormonell sein, zum Beispiel der Anfang der Wechseljahre. Sprich das bei deiner Frauenärztin an.`)}</article>`:''}
     ${phaseCard}
     <div style="display:flex;justify-content:center"><span class="chip" id="syncchip"><i></i>Alles im Sheet</span></div>
   </div>`;
@@ -893,7 +903,7 @@ function setPeriode(d,an){
   LS.set('state',st);ingest(st);enqueue('savePeriode',[d,!!an],'p-'+d);
 }
 const A={
- tab:d=>{S.tab=d.tab;S.sheet=null;render();const sc=appEl.querySelector('.scroll');if(sc)sc.scrollTop=0},
+ tab:d=>{if(d.r){S.range=d.r;LS.set('range',d.r)}S.tab=d.tab;S.sheet=null;render();const sc=appEl.querySelector('.scroll');if(sc)sc.scrollTop=0},
  settings:()=>{S.sheet={type:'settings'};render()},
  reload:()=>{S.sheet=null;reload(false)},
  eufy:async()=>{toast('Frage die Waage ab …');try{const r=await api('eufyAbrufen');await reload(true);toast(String(r))}catch(e){toast('Abruf fehlgeschlagen: '+(e.message||e),true)}},
@@ -922,7 +932,7 @@ const A={
 // Löschen eines Periodenbeginns mit zweitem Tippen
 A.perdel=d=>{if(A._delArm===d.d){A._delArm=null;setPeriode(d.d,false);toast(`Beginn am ${dm(d.d)} gelöscht`);return}A._delArm=d.d;toast(`Nochmal tippen, um den ${dm(d.d)} zu löschen`);setTimeout(()=>{if(A._delArm===d.d)A._delArm=null},3500)};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const f=A[t.dataset.act];if(f){e.preventDefault();f(t.dataset,e)}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.sheet){S.sheet=null;render()}if(e.key==='Enter'&&e.target.id==='w-input')A.savew()});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('tap')){e.preventDefault();e.target.click();return}if(e.key==='Escape'&&S.sheet){S.sheet=null;render()}if(e.key==='Enter'&&e.target.id==='w-input')A.savew()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){flush();if(S.state&&!S.sheet)reload(true)}});
 let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(mountCharts,120)});
 
