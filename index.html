@@ -85,7 +85,7 @@ button.chip{cursor:pointer}
 .btn[disabled]{opacity:.45;cursor:default}
 .iconbtn{width:44px;height:44px;border-radius:22px;display:grid;place-items:center;color:var(--ink-2)}
 
-.tabbar{display:grid;grid-template-columns:repeat(4,1fr);align-items:end;background:var(--surface);border-top:1px solid var(--line);padding:8px;padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}
+.tabbar{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;background:var(--surface);border-top:1px solid var(--line);padding:8px;padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}
 .tab{display:grid;justify-items:center;gap:2px;min-height:48px;padding-top:4px;color:var(--ink-3);font-size:11px;font-weight:500;letter-spacing:.02em}
 .tab.on{color:var(--ink)}
 .tab.on .ic{color:var(--accent)}
@@ -297,6 +297,46 @@ button.chip{cursor:pointer}
 .slab-txt b{color:var(--slab-accent);font-weight:600}
 .cyc-head{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
 .slab.tap .cyc-head{grid-template-columns:auto 1fr 18px}
+/* Ausbau 27.11.: Ziel, Abweichungen, Sport, Woche */
+.kv em{font-style:normal;font-size:12px;font-weight:600}
+.kv em.dn{color:var(--good)}.kv em.up{color:var(--warn)}.kv em.eq{color:var(--ink-3)}
+.kv b small{font-family:var(--f-text);font-size:12px;font-weight:500;color:var(--ink-3)}
+.kbar{overflow:visible}
+.kbar .xk{position:absolute;top:0;bottom:0;background:var(--warn);border-radius:0 7px 7px 0}
+.kbar .tgt{position:absolute;top:-4px;bottom:-4px;width:2px;border-radius:1px;background:var(--ink);transform:translateX(-1px)}
+.sub.over{font-size:13px;color:var(--warn)}
+.planok{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--good)}
+.planok .link{margin-left:auto}
+.xl{display:grid}
+.xi{display:grid;grid-template-columns:18px 1fr auto 44px;gap:12px;align-items:center;min-height:48px;border-top:1px solid var(--line);font-size:15px}
+.xi:first-child{border-top:0}
+.xi .ic{color:var(--warn)}
+.xi.sp .ic{color:var(--accent-text)}
+.xi b{font-family:var(--f-display);font-size:18px;font-weight:600}
+.xi small{display:block;font-size:12px;color:var(--ink-3)}
+.xi .iconbtn{width:44px;height:44px}
+.fld{display:grid;gap:6px;font-size:13px;color:var(--ink-3)}
+.fld input{min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--surface);padding:0 14px;font-size:16px;color:var(--ink)}
+.goalrow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.goalrow .sub b{color:var(--ink);font-weight:600}
+.goal{display:grid;gap:6px}
+.goal-t{position:relative;height:10px;border-radius:5px;background:var(--surface-2)}
+.goal-t i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--accent);transition:width .4s ease}
+.goal-t b{position:absolute;top:-4px;width:2px;height:18px;border-radius:1px;background:var(--ink);transform:translateX(-1px)}
+.goal-l{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3)}
+.countdown{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-2)}
+.countdown b{color:var(--ink);font-weight:600}
+.countdown .ic{color:var(--accent-text)}
+.chart .planl{fill:none;stroke:var(--ink-2);stroke-width:1.5;stroke-dasharray:5 4;opacity:.8}
+.chart .pgoal{fill:var(--ink);stroke:var(--surface);stroke-width:2}
+.chart .fe{fill:var(--warn)}
+.legend i.dash{width:14px;height:0;border-top:2px dashed var(--ink-2);background:none;border-radius:0}
+.legend i.fe{width:8px;height:8px;border-radius:4px;background:var(--warn)}
+.sport-h{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start}
+.sport-h .ic{color:var(--accent-text);margin-top:2px}
+.sport-h .sub{margin-top:4px}
+.sdone{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500}
+.sdone .ic{color:var(--good)}
 .mini-ring{display:block}
 .slab .btn-ghost{background:transparent;color:var(--slab-ink);border:1.5px solid var(--slab-2);min-height:44px;border-radius:14px;font-size:15px}
 .btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600}
@@ -390,6 +430,12 @@ const IC={
  cal:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
  bolt:'<path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/>',
  info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.1"/>',
+ chart:'<path d="M4 4v16h16"/><path d="m7.5 14.5 3.5-4 3 2.5 5-6"/>',
+ dumbbell:'<path d="M6.5 6.5v11M3.5 9.5v5M17.5 6.5v11M20.5 9.5v5M6.5 12h11"/>',
+ run:'<circle cx="14.5" cy="4.5" r="2"/><path d="m8 21 3-6.5 3 2.5v4.5M6.5 11.5 9 8.5l4 .5 2.5 3.5 3 .5M11 14.5l1.5-5.5"/>',
+ yoga:'<circle cx="12" cy="4.5" r="2"/><path d="M12 7.5v6M6 10.5l6 3 6-3M5 19.5c2.5-1 4.5-3 7-6 2.5 3 4.5 5 7 6"/>',
+ glass:'<path d="M7 3.5h10l-1 7a4 4 0 0 1-8 0zM12 14.5v6M8.5 20.5h7"/>',
+ flag:'<path d="M5.5 21V4M5.5 4.5h11l-2.5 4 2.5 4h-11"/>',
 };
 const ic=(n,s=20,w=2)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
 
@@ -398,17 +444,21 @@ const LS={get(k,d){try{const v=localStorage.getItem('fs-'+k);return v?JSON.parse
 
 /* ============ Zustand ============ */
 const S={tab:'heute',range:LS.get('range','3m'),sheet:null,toast:null,day:null,state:null,queue:LS.get('queue',[]),syncing:false};
-let TODAY,WT=[],PHASES=[],STARTS=[],DAYS={},CYC=null;
+let TODAY,WT=[],PHASES=[],STARTS=[],DAYS={},CYC=null,SPORT=[];
 const localToday=()=>{try{return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin'}).format(new Date())}catch(e){return iso(Date.now())}};
 // Tagesart: Kraft Mo und Mi, Yoga Do, Laufen am Wochenende (Standard Samstag)
 const TYPES={kraft:'Kraft',lauf:'Laufen',yoga:'Yoga',frei:'Frei'};
 const TYPE_SUB={kraft:'Krafttraining',lauf:'10 km',yoga:'ruhig',frei:'Ruhetag'};
 const defaultType=s=>({1:'kraft',3:'kraft',4:'yoga',6:'lauf'})[dO(s).getUTCDay()]||'frei';
 const planDay=t=>t==='kraft'||t==='lauf'?'t':'r';
+// Sport, den Sandra einträgt. type = Tagesart, die der Eintrag für den Tag bedeutet
+const SPORTS={kraft:{n:'Kraft',ic:'dumbbell',min:60,type:'kraft'},lauf:{n:'Laufen',ic:'run',min:60,km:10,type:'lauf'},yoga:{n:'Yoga',ic:'yoga',min:60,type:'yoga'},rad:{n:'Rad',ic:'run',min:45,km:15},andere:{n:'Andere',ic:'bolt',min:45}};
+/** Sport vom Server plus Einträge, die noch in der Warteschlange stehen (sonst verschwänden sie beim Neuladen kurz). */
+function mergeSport(list){let out=(list||[]).slice();for(const q of S.queue)if(q.fn==='saveSport'){try{const x=JSON.parse(q.args[0]);out=out.filter(y=>y.id!==x.id);if(!x.del)out.push(x)}catch(e){}}return out.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0)}
 
 function ingest(st){
   S.state=st;const lt=localToday();TODAY=st.today>lt?st.today:lt;
-  PHASES=(st.phases||[]).map(p=>({n:p.name,s:p.start,e:p.end,tab:p.tab,rate:p.rate}));
+  PHASES=(st.phases||[]).map(p=>({n:p.name,s:p.start,e:p.end,tab:p.tab,rate:p.rate,ziel:p.ziel}));
   const byDate={};for(const w of st.weights)byDate[w[0]]={v:w[1],fat:w[2],mus:w[3],src:w[4],tags:w[5]?String(w[5]).split(/\s*,\s*/).filter(Boolean):[]};
   const dates=Object.keys(byDate).sort();WT=[];
   if(dates.length){let d=dates[0];const end=TODAY>dates[dates.length-1]?TODAY:dates[dates.length-1];let t=null;
@@ -416,14 +466,17 @@ function ingest(st){
   STARTS=[...new Set(st.starts||[])].sort();
   DAYS={};for(const x of st.days||[])DAYS[x.d]=x;
   const local=LS.get('day',null);
-  S.day=local&&local.date===TODAY&&local.dirty?local:Object.assign({date:TODAY,type:'',meals:{},supps:{},water:0,check:{}},st.today===TODAY&&st.day||{},{date:TODAY});
+  S.day=local&&local.date===TODAY&&local.dirty?local:Object.assign({date:TODAY,type:'',meals:{},supps:{},water:0,check:{},extras:[]},st.today===TODAY&&st.day||{},{date:TODAY});
   if(!S.day.check)S.day.check={};
-  if(!TYPES[S.day.type])S.day.type=defaultType(TODAY);
+  if(!Array.isArray(S.day.extras))S.day.extras=[];
+  SPORT=mergeSport(st.sport);
+  if(!TYPES[S.day.type]){const sp=SPORT.filter(x=>x.d===TODAY&&SPORTS[x.art]&&SPORTS[x.art].type).pop();S.day.type=sp?SPORTS[sp.art].type:defaultType(TODAY)}
   CYC=cycle();
+  syncToday();
 }
 const wAt=s=>WT.find(p=>p.d===s);
 const trendAt=s=>{const p=wAt(s);return p?p.t:null};
-const rateNow=()=>{const a=trendAt(TODAY),b=trendAt(addD(TODAY,-14));return a!=null&&b!=null?Math.round((a-b)/2*10)/10+0:null};
+const rateNow=()=>{const r=rateInfo();return r.ready?r.rate:null};
 const weekAvg=(f,t)=>avg(WT.filter(p=>p.d>=f&&p.d<=t&&p.v!=null).map(p=>p.v));
 const phaseAt=s=>PHASES.filter(p=>p.s<=s&&(!p.e||p.e>=s)).pop();
 const nextPhase=s=>PHASES.find(p=>p.s>s);
@@ -476,6 +529,56 @@ function cycle(){
   return{st,lens,valid,avgLen,last,cd,ovu,next,toNext,phase,overdue,water,rises,pattern,cmp,peri};
 }
 const phInfo=()=>CYC?PH[CYC.phase]:null;
+
+/* ============ Ziel, Rate und Woche, mit Zyklus ============ */
+// Wasser-Tage: die 7 Tage vor einem Periodenbeginn bis Tag 3 der Periode, auch rund um den erwarteten nächsten Beginn
+function waterDay(d){
+  for(const x of STARTS)if(d>=addD(x,-7)&&d<=addD(x,2))return true;
+  if(CYC&&d>=addD(CYC.next,-7)&&(CYC.overdue||d<=addD(CYC.next,2)))return true;
+  return false}
+/** Wochenrate als Ausgleichsgerade über die gewogenen Tage ohne Wasser-Tage. Reichen 14 Tage nicht, werden es 21 oder 28.
+ *  In einer Phase mit Korridor zählt die erste Woche nicht (Umstellung, vor allem Wasser). */
+function rateInfo(){
+  const ph=phaseAt(TODAY),skip=ph&&ph.rate?addD(ph.s,7):null;
+  for(const span of [14,21,28]){let from=addD(TODAY,-(span-1));if(skip&&skip>from)from=skip;
+    const pts=WT.filter(p=>p.d>=from&&p.d<=TODAY&&p.v!=null&&!waterDay(p.d));
+    if(pts.length>=6&&diffD(pts[0].d,pts[pts.length-1].d)>=6){
+      const xs=pts.map(p=>diffD(from,p.d)),ys=pts.map(p=>p.v),mx=avg(xs),my=avg(ys);let nu=0,de=0;xs.forEach((x,i)=>{nu+=(x-mx)*(ys[i]-my);de+=(x-mx)*(x-mx)});
+      return{ready:true,rate:Math.round(nu/de*7*10)/10+0,n:pts.length,from}}}
+  return{ready:false}}
+/** Zielpfad einer Phase mit Ziel: vom Tiefstwert der Woche davor (ohne Wasser-Tage) gerade auf das Ziel am Phasenende. */
+function zielPfad(ph){
+  if(!ph||!ph.ziel||!ph.e)return null;
+  const before=WT.filter(p=>p.d>=addD(ph.s,-7)&&p.d<ph.s&&p.v!=null),nb=before.filter(p=>!waterDay(p.d)),pool=nb.length?nb:before;
+  let a=pool.length?Math.min(...pool.map(p=>p.v)):null;
+  if(a==null){const f=WT.find(p=>p.d>=ph.s&&p.v!=null);if(f)a=f.v}
+  return a==null?null:{s:ph.s,e:ph.e,a,kg:+ph.ziel}}
+const planAt=(P,d)=>d<=P.s?P.a:d>=P.e?P.kg:P.a+(P.kg-P.a)*diffD(P.s,d)/diffD(P.s,P.e);
+/** Tiefstwert der letzten sieben Tage. Wasser-Tage zählen nur, wenn es keine anderen gibt. */
+function weekLow(d){const r=[];for(let i=0;i<7;i++){const p=wAt(addD(d,-i));if(p&&p.v!=null)r.push(p)}
+  if(!r.length)return null;const nw=r.filter(p=>!waterDay(p.d)),pool=nw.length?nw:r,b=pool.reduce((x,y)=>y.v<x.v?y:x);return{d:b.d,kg:b.v,water:!nw.length}}
+function trackNow(){const ph=phaseAt(TODAY),P=zielPfad(ph);if(!P)return null;const low=weekLow(TODAY);
+  return{P,plan:planAt(P,TODAY),low,delta:low?Math.round((low.kg-planAt(P,low.d))*10)/10+0:null,tageBis:diffD(TODAY,P.e)}}
+/** Zusammenfassung einer Woche (Montag bis Sonntag). */
+function weekData(mon){
+  const bis=addD(mon,6),inW=d=>d>=mon&&d<=bis;
+  const vals=WT.filter(p=>inW(p.d)&&p.v!=null),pv=WT.filter(p=>p.d>=addD(mon,-7)&&p.d<mon&&p.v!=null);
+  const sp=SPORT.filter(x=>inW(x.d)),cnt=a=>sp.filter(x=>x.art===a).length;
+  const ds=Object.values(DAYS).filter(x=>inW(x.d));
+  const days=[...Array(7)].map((_,i)=>addD(mon,i)).filter(d=>d<=TODAY);
+  const P=zielPfad(phaseAt(bis<TODAY?bis:TODAY)),low=P&&vals.length?weekLow(bis<TODAY?bis:TODAY):null;
+  const w={von:mon,bis,schnitt:avg(vals.map(p=>p.v)),vorwoche:avg(pv.map(p=>p.v)),kraft:cnt('kraft'),lauf:cnt('lauf'),yoga:cnt('yoga'),andere:sp.length-cnt('kraft')-cnt('lauf')-cnt('yoga'),
+    km:sum(sp.filter(x=>x.art==='lauf').map(x=>+x.km||0)),essenTage:ds.filter(x=>x.n>0).length,tage:days.length,extra:sum(ds.map(x=>+x.kcalExtra||0)),feiern:ds.filter(x=>x.feier).map(x=>wd(x.d)),
+    wasser:days.filter(waterDay).length,low,plan:low?planAt(P,low.d):null};
+  w.delta=w.low?Math.round((w.low.kg-w.plan)*10)/10+0:null;
+  const up=w.schnitt!=null&&w.vorwoche!=null&&w.schnitt-w.vorwoche>0.1;
+  w.tipp=w.tage<7?(w.kraft<2&&w.tage>=3?'Diese Woche fehlt noch eine Krafteinheit.':'Die Woche läuft noch. Der Rückblick kommt am Montag.')
+    :w.kraft<2?`${w.kraft===1?'Nur eine Krafteinheit':'Keine Krafteinheit eingetragen'}. Die zwei Krafttermine pro Woche sind das Wichtigste, gerade ab 40 halten sie die Muskeln.`
+    :up&&w.wasser>=3?'Der höhere Schnitt kommt aus der Wasser-Phase. Nichts ändern, das geht mit der Periode wieder weg.'
+    :w.essenTage<4?`Essen an ${w.essenTage} von 7 Tagen eingetragen. Ein Tipp auf „Alles wie geplant“ reicht, wenn es so war.`
+    :w.extra>900?`Extras zusammen ${nf(w.extra,0)} kcal. Kein Drama, nächste Woche wieder etwas näher am Plan.`
+    :'Gute Woche. Genau so weiter.';
+  return w}
 const waterNote=()=>CYC&&CYC.water?(CYC.cd<=3?'Periode, Tag '+CYC.cd:CYC.overdue?'Periode erwartet':'Wasser-Phase vor der Periode'):'';
 
 /* ============ Server und Warteschlange ============ */
@@ -496,7 +599,12 @@ async function api(fn,...args){
 function enqueue(fn,args,key){if(key)S.queue=S.queue.filter(q=>q.key!==key);S.queue.push({fn,args,key});LS.set('queue',S.queue);flush()}
 async function flush(){
   if(S.syncing||!S.queue.length)return;S.syncing=true;updateSyncChip();
-  try{while(S.queue.length){const q=S.queue[0];await api(q.fn,...q.args);S.queue.shift();LS.set('queue',S.queue);if(q.fn==='saveDay'){const d=LS.get('day',null);if(d&&d.date===q.args[0]){d.dirty=false;LS.set('day',d)}}}}
+  try{while(S.queue.length){const q=S.queue[0];
+      try{await api(q.fn,...q.args)}
+      catch(e){if(!/Unbekannte Funktion|unvollständig|plausibel/.test(e.message||''))throw e;
+        // Dauerhafte Fehler würden die Warteschlange sonst für immer blockieren: beiseitelegen und weiter
+        const dead=LS.get('dead',[]);dead.push(Object.assign({err:String(e.message),at:new Date().toISOString()},q));LS.set('dead',dead.slice(-50))}
+      S.queue.shift();LS.set('queue',S.queue);if(q.fn==='saveDay'){const d=LS.get('day',null);if(d&&d.date===q.args[0]){d.dirty=false;LS.set('day',d)}if(S.state&&S.state.today===q.args[0]){S.state.day=JSON.parse(q.args[1]);LS.set('state',S.state)}}}}
   catch(e){setTimeout(flush,20000)}
   finally{S.syncing=false;updateSyncChip()}
 }
@@ -512,10 +620,20 @@ function dayMeals(plan){const pd=planDay(S.day.type),lauf=S.day.type==='lauf';
   return plan.meals.map((m,mi)=>({m,mi})).filter(({m})=>{const only=m.options.every(o=>o.day==='l');return !only||lauf})}
 function mealOpts(m){const pd=planDay(S.day.type);const o=m.options.filter(x=>!x.day||x.day===pd||(x.day==='l'&&S.day.type==='lauf'));return o.length?o:m.options}
 function chosen(mi,m){const opts=mealOpts(m);const st=S.day.meals[mi]||{};let k=st.alt;if(k==null||!opts[k])k=0;return{opts,i:k,o:opts[k],eaten:!!st.eaten}}
-function foodTotals(plan){let pl=[0,0,0,0],ea=[0,0,0,0],n=0;dayMeals(plan).forEach(({m,mi})=>{const c=chosen(mi,m);const v=[c.o.k,c.o.p,c.o.c,c.o.f];pl=pl.map((x,j)=>x+v[j]);if(c.eaten){ea=ea.map((x,j)=>x+v[j]);n++}});return{pl,ea,n,tot:dayMeals(plan).length}}
+function foodTotals(plan){let pl=[0,0,0,0],ea=[0,0,0,0],n=0;dayMeals(plan).forEach(({m,mi})=>{const c=chosen(mi,m);const v=[c.o.k,c.o.p,c.o.c,c.o.f];pl=pl.map((x,j)=>x+v[j]);if(c.eaten){ea=ea.map((x,j)=>x+v[j]);n++}});
+  const xk=sum((S.day.extras||[]).map(x=>+x.k||0));return{pl,ea,n,tot:dayMeals(plan).length,xk,kc:ea[0]+xk}}
 function dayTargets(plan){if(!plan||!plan.targets)return[0,0,0,0];const t=plan.targets;return S.day.type==='lauf'?(t.l||t.t||[0,0,0,0]):planDay(S.day.type)==='t'?(t.t||[0,0,0,0]):(t.r||t.t||[0,0,0,0])}
 const lutealPlus=()=>CYC&&!CYC.overdue&&CYC.phase==='lut'&&CYC.toNext<=10;
-function saveDay(){S.day.dirty=true;LS.set('day',S.day);clearTimeout(saveDay.t);saveDay.t=setTimeout(()=>enqueue('saveDay',[TODAY,JSON.stringify({type:S.day.type,meals:S.day.meals,supps:S.day.supps,water:S.day.water,check:S.day.check})],'day-'+TODAY),900)}
+function saveDay(){S.day.dirty=true;LS.set('day',S.day);syncToday();clearTimeout(saveDay.t);saveDay.t=setTimeout(()=>enqueue('saveDay',[TODAY,JSON.stringify({type:S.day.type,meals:S.day.meals,supps:S.day.supps,water:S.day.water,check:S.day.check,extras:S.day.extras})],'day-'+TODAY),900)}
+/** Hält die Tagesübersicht für Wochenrückblick und Diagramm auch ohne Netz aktuell. */
+function syncToday(){if(!S.day)return;const n=Object.values(S.day.meals||{}).filter(m=>m&&m.eaten).length,ex=S.day.extras||[];
+  DAYS[TODAY]=Object.assign({d:TODAY,check:{},periode:STARTS.includes(TODAY)},DAYS[TODAY]||{},{type:S.day.type,n,kcalExtra:sum(ex.map(x=>+x.k||0)),feier:ex.some(x=>x.f)})}
+const EXTRAS=[['Snack klein',150],['Snack groß',400],['Süßes',250],['Wein 0,2 l',150],['Sekt 0,1 l',80],['Feier oder Restaurant',800,true]];
+/** kcal-Balken: Skala bis zum Größeren aus Ziel und Gegessenem, das Ziel als Strich, Abweichungen orange obendrauf. */
+function kcalBar(ft,tg){const T=tg[0]||1,M=Math.max(T,ft.kc,ft.pl[0])*1.02,pc=v=>Math.max(0,Math.min(100,v/M*100));
+  const over=ft.kc-T-(lutealPlus()?150:0);
+  return `<div class="kbar" role="img" aria-label="${nf(ft.kc,0)} von ${nf(T,0)} kcal"><i class="pl" style="width:${pc(ft.pl[0])}%"></i><i class="ea" style="width:${pc(ft.ea[0])}%"></i>${ft.xk?`<i class="xk" style="left:${pc(ft.ea[0])}%;width:${pc(ft.xk)}%"></i>`:''}<b class="tgt" style="left:${pc(T)}%"></b></div>
+  ${over>50?`<div class="sub over">${nf(over,0)} kcal über dem Ziel${ft.xk?', davon '+nf(Math.min(ft.xk,over),0)+' aus Abweichungen':''}. Kein Grund zum Ausgleichen, morgen normal weiter.</div>`:''}`}
 const suppGroups=()=>(S.state.supps||[]).map(g=>({time:g.time.replace(/^Meal\s*(\d+)/i,'Zu Mahlzeit $1'),items:g.items.filter(i=>!/wasser|salz/i.test(i.name))})).filter(g=>g.items.length);
 const WASSER_ZIEL=5;   // Gläser zu 0,5 l
 
@@ -560,22 +678,56 @@ function ringSVG(size,big){
 /** Macht ein Element antippbar und führt zu einem Bereich. Knöpfe darin behalten ihre eigene Aktion. */
 function tapTo(tab,label){return ` data-act="tab" data-tab="${tab}" role="link" tabindex="0" aria-label="${esc(label)}"`}
 const goArrow=()=>`<span class="go" aria-hidden="true">${ic('right',18)}</span>`;
+function trackPill(t){if(!t||t.delta==null)return'';const d=t.delta;
+  if(Math.abs(d)<0.25)return `<span class="pill t-good">${ic('check',14,3)}Im Plan</span>`;
+  return d<0?`<span class="pill t-good">${nf(-d)} kg vor dem Plan</span>`:`<span class="pill t-warn">${nf(d)} kg hinter dem Plan</span>`}
+/** Balken vom Start der Phase zum Ziel: gefüllt bis zum Wochentief, Strich beim Plan von heute. */
+function goalBar(t){const s=t.P.a,z=t.P.kg,span=s-z||1,cl=v=>Math.max(0,Math.min(100,v));
+  const done=t.low?cl((s-t.low.kg)/span*100):0,plan=cl((s-t.plan)/span*100);
+  return `<div class="goal" role="img" aria-label="Von ${nf(s)} auf ${nf(z)} kg, ${nf(done,0)} Prozent geschafft"><div class="goal-t"><i style="width:${done}%"></i><b style="left:${plan}%"></b></div>
+    <div class="goal-l"><span>${nf(s)} kg</span><span>${nf(z)} kg</span></div></div>`}
+function weekCard(w,title,tap){
+  const lines=[];
+  if(w.lauf||w.yoga||w.andere){const a=[];if(w.lauf)a.push(w.lauf+' × Laufen'+(w.km?' ('+nf(w.km,w.km%1?1:0)+' km)':''));if(w.yoga)a.push(w.yoga+' × Yoga');if(w.andere)a.push(w.andere+' × anderer Sport');lines.push('Dazu '+a.join(', ')+'.')}
+  if(w.delta!=null)lines.push(`Wochentief ${nf(w.low.kg)} kg, Plan ${nf(w.plan)} kg: ${Math.abs(w.delta)<0.25?'genau im Plan':w.delta<0?nf(-w.delta)+' kg vorn':nf(w.delta)+' kg hinten'}.`);
+  if(w.wasser)lines.push(`${w.wasser} ${w.wasser===1?'Tag':'Tage'} Wasser-Phase dabei, da ist ein höherer Schnitt normal.`);
+  if(w.extra)lines.push(`Abweichungen zusammen ${nf(w.extra,0)} kcal${w.feiern.length?', Feier am '+w.feiern.join(', '):''}.`);
+  else if(w.feiern.length)lines.push('Feier am '+w.feiern.join(', ')+'.');
+  const dS=w.schnitt!=null&&w.vorwoche!=null?w.schnitt-w.vorwoche:null;
+  return `<article class="card${tap?' tap':''}"${tap?tapTo('woche','Woche öffnen'):''}>
+    <div class="card-h"><span class="eyebrow">${esc(title)} · KW ${isoWeek(w.von)}</span><span class="go"><span class="sub" style="font-size:13px">${dm(w.von)} bis ${dm(w.bis)}</span>${tap?ic('right',18):''}</span></div>
+    <div class="kv"><div><span>Schnitt</span><b>${w.schnitt!=null?nf(w.schnitt):'?'}</b>${dS!=null?`<em class="${dS<-0.05?'dn':dS>0.05&&!w.wasser?'up':'eq'}">${Math.abs(dS)<0.05?'±0,0':sgn(dS)}</em>`:''}</div>
+      <div><span>Kraft</span><b>${w.kraft}<small> von 2</small></b></div><div><span>Essen</span><b>${w.essenTage}<small> von ${w.tage}</small></b></div></div>
+    ${lines.length?`<p class="sub" style="margin:0">${esc(lines.join(' '))}</p>`:''}
+    <div class="coach c-accent"><b>${w.tage<7?'Bis jetzt':'Für diese Woche'}</b><span>${esc(w.tipp)}</span></div>
+  </article>`}
+const sportLabel=x=>`${SPORTS[x.art]?SPORTS[x.art].n:'Sport'}${x.min?' · '+x.min+' min':''}${x.km?' · '+nf(x.km,x.km%1?1:0)+' km':''}`;
+/** Sport heute: Vorschlag aus der Tagesart oder das, was schon eingetragen ist. */
+function sportToday(){
+  const done=SPORT.filter(x=>x.d===TODAY),t=S.day.type;
+  if(done.length)return `<article class="card tap"${tapTo('woche','Woche öffnen')}><div class="card-h"><span class="eyebrow">Sport heute</span>${goArrow()}</div>
+    ${done.map(x=>`<div class="sdone">${ic('check',20,2.5)}<span>${esc(sportLabel(x))}</span></div>`).join('')}</article>`;
+  if(!SPORTS[t])return'';
+  return `<article class="card"><div class="sport-h">${ic(SPORTS[t].ic,24)}<div><div class="mid">Heute ${esc(TYPES[t])}</div><div class="sub">${t==='kraft'?'Danach kurz eintragen, dann zählt es im Wochenrückblick.':t==='lauf'?'Mit Strecke eintragen, dann siehst du deine Kilometer pro Woche.':'Ruhig und gut für die Erholung. Danach kurz eintragen.'}</div></div></div>
+    <button class="btn btn-s wide sm" data-act="sport" data-a="${t}">${ic('check',18,2.5)}Erledigt eintragen</button></article>`}
 const coach=(t,x)=>`<div class="coach c-${t}"><span>${x}</span></div>`;
 
 /* ============ Screens ============ */
 function vHeute(){
   const ph=phaseAt(TODAY),next=nextPhase(TODAY);
   const wk=ph?Math.floor(diffD(ph.s,TODAY)/7)+1:0,wkTot=ph&&ph.e?Math.round((diffD(ph.s,ph.e)+1)/7):null;
-  const w=wAt(TODAY),tr=trendAt(TODAY),rate=rateNow(),wasser=waterNote();
-  const rs=wasser?'t-neutral':ph&&ph.rate&&rate!=null?(rate>ph.rate[1]||rate<ph.rate[0]?'t-warn':'t-good'):'t-neutral';
+  const w=wAt(TODAY),tr=trendAt(TODAY),rate=rateNow(),wasser=waterNote(),t=trackNow();
+  const rs=ph&&ph.rate&&rate!=null?(rate>ph.rate[1]||rate<ph.rate[0]?'t-warn':'t-good'):'t-neutral';
   const fplan=curPlan();const ft=fplan?foodTotals(fplan):null;const tg=dayTargets(fplan);
   const nextSupp=suppGroups().find(g=>g.items.some(x=>!S.day.supps[x.id]));
   const nplan=next&&S.state.plans?S.state.plans[next.tab]:null;
   const info=phInfo(),c=CYC;
   let phaseCard='';
   if(next&&diffD(TODAY,next.s)<=14){
+    const zw=next.ziel&&next.e?Math.round((diffD(next.s,next.e)+1)/7):null,cur=tr!=null?tr:w&&w.v;
     phaseCard=`<article class="card tap"${tapTo('essen','Essen öffnen')}><div class="card-h"><span class="eyebrow">${diffD(TODAY,next.s)===1?'Morgen':'In '+diffD(TODAY,next.s)+' Tagen'}</span>${goArrow()}</div>
       <div class="mid">${esc(next.n)} ab ${WDL[dO(next.s).getUTCDay()]}, ${dm(next.s)}</div>
+      ${zw&&cur!=null?`<p class="sub" style="margin:0">Ziel ${nf(next.ziel,0)} kg bis ${dm(next.e)}. Von heute ${nf(cur)} kg sind das in ${zw} Wochen etwa ${nf(Math.max(0,cur-next.ziel)/zw)} kg pro Woche.</p>`:''}
       ${nplan&&nplan.targets.t?`<div class="kv"><div><span>Trainingstag</span><b>${nf(nplan.targets.t[0],0)}</b></div><div><span>Ruhetag</span><b>${nf((nplan.targets.r||nplan.targets.t)[0],0)}</b></div><div><span>Eiweiß</span><b>${nf(nplan.targets.t[1],0)} g</b></div></div>`:''}
     </article>`;
   }
@@ -612,8 +764,13 @@ function vHeute(){
           <div class="sub">${w&&w.v!=null?(w.src==='eufy'?'von der Waage':'heute'):'noch nicht gewogen'}${tr!=null?' · Trend '+nf(tr)+' kg':''}</div></div>
         ${sparkSVG(WT.slice(-30).map(p=>p.t),120,48)}
       </div>
-      ${rate!=null?`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pill ${rs}">${sgn(rate)} kg pro Woche</span>${wasser?`<span class="sub" style="font-size:13px">${esc(wasser)}: nicht nachsteuern</span>`:ph&&ph.rate?`<span class="sub" style="font-size:13px">Ziel ${nfm(ph.rate[0])} bis ${nfm(ph.rate[1])} kg</span>`:''}</div>`:''}
+      ${t?`<div class="goalrow"><div class="sub">Plan heute <b>${nf(t.plan)} kg</b>${t.low?` · Wochentief <b>${nf(t.low.kg)} kg</b>`:''}</div>${trackPill(t)}</div>
+        ${goalBar(t)}
+        ${t.tageBis>0?`<div class="countdown">${ic('flag',16)}<span>Noch <b>${t.tageBis} Tage</b> bis ${nf(t.P.kg,0)} kg</span></div>`:''}`
+      :rate!=null?`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pill ${rs}">${sgn(rate)} kg pro Woche</span>${ph&&ph.rate?`<span class="sub" style="font-size:13px">Ziel ${nfm(ph.rate[0])} bis ${nfm(ph.rate[1])} kg</span>`:''}</div>`:''}
+      ${wasser?`<div class="sub" style="font-size:13px">${esc(wasser)}: Höhere Werte sind Wasser, nicht nachsteuern.</div>`:''}
     </article>
+    ${sportToday()}
     <article class="card">
       <div class="card-h"><span class="eyebrow">Wie geht es dir heute?</span><span class="sub" style="font-size:12px">10 Sekunden</span></div>
       <div class="ck">${CHECK.map(([k,l,o])=>`<div class="ck-row"><span>${l}</span><div class="ck-seg" role="group" aria-label="${l}">${o.map((t,i)=>`<button class="${S.day.check[k]===i?'on lv'+i:''}" data-act="chk" data-k="${k}" data-v="${i}" aria-pressed="${S.day.check[k]===i}">${t}</button>`).join('')}</div></div>`).join('')}</div>
@@ -621,37 +778,39 @@ function vHeute(){
     </article>
     ${fplan?`<article class="card tap"${tapTo('essen','Essen öffnen')}>
       <div class="card-h"><span class="eyebrow">Essen · ${TYPES[typ]}</span>${goArrow()}</div>
-      <div class="wrow" style="align-items:baseline"><div class="big">${nf(ft.ea[0],0)}<small>von ${nf(tg[0],0)} kcal</small></div><div class="sub">${ft.n} von ${ft.tot} Mahlzeiten</div></div>
-      <div class="kbar"><i class="pl" style="width:${Math.min(100,ft.pl[0]/(tg[0]||1)*100)}%"></i><i class="ea" style="width:${Math.min(100,ft.ea[0]/(tg[0]||1)*100)}%"></i></div>
+      <div><div class="big">${nf(ft.kc,0)}<small>kcal</small></div><div class="sub">Ziel ${nf(tg[0],0)}${lutealPlus()?' (+150)':''} · ${ft.n} von ${ft.tot} Mahlzeiten</div></div>
+      ${kcalBar(ft,tg)}
+      ${ft.n<ft.tot&&!ft.xk?`<button class="btn btn-s wide sm" data-act="asplan">${ic('check',18,2.5)}Alles wie geplant</button>`:''}
       ${lutealPlus()?`<div class="sub" style="display:flex;gap:8px;align-items:flex-start">${ic('info',18)}<span>Zweite Zyklushälfte: bis 150 kcal mehr sind heute okay.</span></div>`:''}
       ${nextSupp?`<div class="sub" style="display:flex;gap:8px;align-items:flex-start">${ic('drop',18)}<span><b style="color:var(--ink);font-weight:600">${esc(nextSupp.time)}:</b> ${nextSupp.items.filter(x=>!S.day.supps[x.id]).map(x=>esc(x.name)).join(', ')}</span></div>`:''}
     </article>`:''}
     ${massDue?`<article class="card tap" data-act="mass" role="button" tabindex="0" aria-label="Taille und Hüfte messen"><div class="card-h"><span class="eyebrow">Maßband</span><span class="go"><button class="link" data-act="mass">Messen</button>${ic('right',18)}</span></div>
       <p class="sub" style="margin:0">${lastMass?`Letzte Messung am ${dm(lastMass[0])}: Taille ${lastMass[1]?nf(lastMass[1]):'?'} cm, Hüfte ${lastMass[2]?nf(lastMass[2]):'?'} cm.`:'Einmal pro Woche Taille und Hüfte messen.'} Am besten an Zyklustag 5 bis 10, dann sind die Werte vergleichbar.</p></article>`:''}
     ${c&&c.peri?`<article class="card tap"${tapTo('zyklus','Zyklus öffnen')}>${coach('warn',`${ic('info',18)}${esc(c.peri.t)} Das kann hormonell sein, zum Beispiel der Anfang der Wechseljahre. Sprich das bei deiner Frauenärztin an.`)}</article>`:''}
+    ${[1,2].includes(dO(TODAY).getUTCDay())?weekCard(weekData(addD(monday(TODAY),-7)),'Letzte Woche',true):''}
     ${phaseCard}
     <div style="display:flex;justify-content:center"><span class="chip" id="syncchip"><i></i>Alles im Sheet</span></div>
   </div>`;
 }
 
 function vGewicht(){
-  const ph=phaseAt(TODAY),rate=rateNow(),tr=trendAt(TODAY),w=wAt(TODAY),wasser=waterNote(),c=CYC;
-  const lastFat=[...WT].reverse().find(p=>p.fat),lastMus=[...WT].reverse().find(p=>p.mus);
+  const ph=phaseAt(TODAY),ri=rateInfo(),rate=ri.ready?ri.rate:null,tr=trendAt(TODAY),w=wAt(TODAY),wasser=waterNote(),c=CYC,t=trackNow();
+  if(S.range==='ziel'&&!t)S.range='3m';
   let corr='';
+  if(ph&&ph.rate&&rate==null)corr=`<article class="card"><div class="card-h"><span class="eyebrow">${esc(ph.n)} · Korridor</span><span class="pill t-neutral">Ziel ${nfm(ph.rate[0])} bis ${nfm(ph.rate[1])} kg/Woche</span></div>
+      <p class="sub" style="margin:0">Für eine Wochenrate braucht die App sechs gewogene Tage außerhalb der Wasser-Phase. Die kommen in den nächsten Tagen zusammen.</p></article>`;
   if(ph&&ph.rate&&rate!=null){
     const lo=Math.floor((Math.min(ph.rate[0],rate,0)-0.2)*5)/5,hi=Math.ceil((Math.max(ph.rate[1],rate,0)+0.2)*5)/5,pos=v=>Math.max(0,Math.min(100,(v-lo)/(hi-lo)*100));
     const cut=ph.rate[1]<=0;
-    const status=wasser
-      ?`<b style="color:var(--ink);font-weight:600">${esc(wasser)}.</b> In diesen Tagen bewertet die App den Korridor nicht. Höhere Werte sind jetzt meist Wasser, also bitte nicht nachsteuern.`+(c&&c.pattern!=null?` Bei dir sind es vor der Periode typischerweise etwa ${nf(c.pattern)} kg.`:'')
-      :rate>ph.rate[1]
+    const status=(rate>ph.rate[1]
       ?(cut?`Langsamer abgenommen als geplant. Bleibt das zwei Wochen so, 100 bis 150 kcal weniger.`:`Etwas schneller zugenommen als geplant. Bleibt das zwei Wochen so, 100 bis 150 kcal weniger.`)
       :rate<ph.rate[0]
       ?(cut?`Schneller abgenommen als geplant. Bleibt das zwei Wochen so, 100 bis 150 kcal mehr, damit die Muskeln bleiben.`:`Etwas abgenommen, obwohl das Gewicht halten soll. Bleibt das zwei Wochen so, 100 bis 150 kcal mehr.`)
-      :'Genau im Korridor. So weitermachen.';
+      :'Genau im Korridor. So weitermachen.')+(wasser?` <b style="color:var(--ink);font-weight:600">${esc(wasser)}:</b> Höhere Werte sind gerade Wasser, bitte nicht nachsteuern.`+(c&&c.pattern!=null?` Bei dir sind es vor der Periode typischerweise etwa ${nf(c.pattern)} kg.`:''):'');
     corr=`<article class="card"><div class="card-h"><span class="eyebrow">${esc(ph.n)} · Korridor</span><span class="pill t-neutral">Ziel ${nfm(ph.rate[0])} bis ${nfm(ph.rate[1])} kg/Woche</span></div>
-      <div class="corr"><div class="corr-track"></div><div class="corr-band" style="left:${pos(ph.rate[0])}%;width:${pos(ph.rate[1])-pos(ph.rate[0])}%"></div><div class="corr-mark" style="left:${pos(rate)}%;${wasser?'opacity:.35':''}"></div>
+      <div class="corr"><div class="corr-track"></div><div class="corr-band" style="left:${pos(ph.rate[0])}%;width:${pos(ph.rate[1])-pos(ph.rate[0])}%"></div><div class="corr-mark" style="left:${pos(rate)}%"></div>
       <span class="corr-lbl l0" style="left:0">${sgn(lo)}</span><span class="corr-lbl" style="left:${pos(0)}%">0</span><span class="corr-lbl l1" style="left:100%">${sgn(hi)}</span></div>
-      <p class="sub" style="margin:8px 0 0"><b style="color:var(--ink);font-weight:600">${sgn(rate)} kg pro Woche</b> in den letzten 14 Tagen. ${status}</p></article>`;
+      <p class="sub" style="margin:8px 0 0"><b style="color:var(--ink);font-weight:600">${sgn(rate)} kg pro Woche</b> als Ausgleichsgerade über ${ri.n} gewogene Tage ab ${dm(ri.from)}, ohne die Tage der Wasser-Phase. ${status}</p></article>`;
   }
   let cyc='';
   if(c&&(c.cmp||c.pattern!=null)){
@@ -661,6 +820,20 @@ function vGewicht(){
       ${c.pattern!=null?`<p class="sub" style="margin:0">Dein Muster aus ${c.rises.length} Zyklen: In den 4 Tagen vor der Periode wiegst du im Schnitt <b style="color:var(--ink);font-weight:600">${nf(c.pattern)} kg</b> mehr als an Tag 5 bis 10. Das geht mit der Periode wieder weg.</p>`:''}
     </article>`;
   }
+  let goal='';
+  if(t){const P=t.P;
+    goal=`<article class="card"><div class="card-h"><span class="eyebrow">Ziel · ${esc(ph.n)}</span>${trackPill(t)}</div>
+      <div class="wrow" style="align-items:baseline"><div class="big">${nf(P.kg,P.kg%1?1:0)}<small>kg am ${dm(P.e)}</small></div>${t.tageBis>0?`<div class="sub" style="text-align:right">noch ${t.tageBis} Tage</div>`:''}</div>
+      ${goalBar(t)}
+      <div class="kv"><div><span>Wochentief</span><b>${t.low?nf(t.low.kg):'?'}</b></div><div><span>Plan heute</span><b>${nf(t.plan)}</b></div><div><span>Abstand</span><b>${t.delta!=null?sgn(t.delta):'?'}</b></div></div>
+      <p class="sub" style="margin:0;font-size:13px">Verglichen wird der Tiefstwert der letzten sieben Tage, ohne die Tage der Wasser-Phase. So bringt der Zyklus den Vergleich nicht durcheinander.${t.low&&t.low.water?' Gerade gibt es nur Wasser-Tage, der Wert ist deshalb etwas zu hoch.':''}</p></article>`}
+  const fatPts=WT.filter(p=>p.fat&&p.v!=null);let body='';
+  if(fatPts.length>=3){const L=fatPts[fatPts.length-1],ref=fatPts.find(p=>p.d>=addD(L.d,-28))||fatPts[0],lean=p=>p.v*(1-p.fat/100);
+    const dl=(b,upGood)=>L!==ref?`<em class="${Math.abs(b)<0.05?'eq':(b>0)===!!upGood?'dn':'up'}">${sgn(b)}</em>`:'';
+    body=`<div class="sec-t"><h3>Körper</h3><small>von der Waage</small></div><article class="card"><div class="card-h"><span class="eyebrow">Stand ${dm(L.d)}</span><span class="sub" style="font-size:13px">Änderung seit ${dm(ref.d)}</span></div>
+      <div class="kv"><div><span>Körperfett</span><b>${nf(L.fat)} %</b>${dl(L.fat-ref.fat,false)}</div><div><span>Fettfrei</span><b>${nf(lean(L))}</b>${dl(lean(L)-lean(ref),true)}</div><div><span>Muskeln</span><b>${L.mus?nf(L.mus):'?'}</b>${L.mus&&ref.mus?dl(L.mus-ref.mus,true):''}</div></div>
+      ${fatPts.length>=5?`<div class="chartbox" data-chart="lean" style="height:150px"></div>`:''}
+      <p class="sub" style="margin:0;font-size:13px">Fettfreie Masse heißt alles außer Fett, also Muskeln, Wasser und Knochen. Bleibt sie stabil, geht beim Abnehmen Fett und keine Muskeln. Die Waage misst über Strom und schwankt mit dem Wasser, auch im Zyklus. Nur der Verlauf über Wochen zählt.</p></article>`}
   const mass=(S.state.mass||[]).slice().sort((a,b)=>a[0]<b[0]?1:-1);
   const weeks=[];let m=monday(TODAY);for(let i=0;i<8;i++){const days=[];for(let j=0;j<7;j++){const p=wAt(addD(m,j));days.push(p&&p.d<=TODAY?p.v:undefined)}const vs=days.filter(x=>x!=null);weeks.push({m,days,a:avg(vs)});m=addD(m,-7)}
   const allv=weeks.flatMap(x=>x.days).filter(x=>x!=null);const wlo=Math.min(...allv),whi=Math.max(...allv);
@@ -672,15 +845,16 @@ function vGewicht(){
     <article class="card">
       <div class="wrow" style="align-items:flex-start">
         <div><div class="eyebrow">Trend</div><div class="big">${tr!=null?nf(tr):'?'}<small>kg</small></div><div class="sub">Heute: ${w&&w.v!=null?nf(w.v)+' kg'+(w.src==='eufy'?' von der Waage':''):'noch nicht gewogen'}</div></div>
-        ${rate!=null?`<span class="pill ${wasser?'t-neutral':ph&&ph.rate?(rate>ph.rate[1]||rate<ph.rate[0]?'t-warn':'t-good'):'t-neutral'}" style="margin-top:20px">${sgn(rate)} kg/Woche</span>`:''}
+        ${rate!=null?`<span class="pill ${ph&&ph.rate?(rate>ph.rate[1]||rate<ph.rate[0]?'t-warn':'t-good'):'t-neutral'}" style="margin-top:20px">${sgn(rate)} kg/Woche</span>`:''}
       </div>
-      <div class="seg" role="tablist" aria-label="Zeitraum">${[['4w','4 Wochen'],['3m','3 Monate'],['all','Gesamt']].map(([k,l])=>`<button role="tab" aria-selected="${S.range===k}" class="${S.range===k?'on':''}" data-act="range" data-r="${k}">${l}</button>`).join('')}</div>
+      <div class="seg" role="tablist" aria-label="Zeitraum">${(t?[['ziel','Bis Ziel'],['4w','4 Wochen'],['3m','3 Monate'],['all','Gesamt']]:[['4w','4 Wochen'],['3m','3 Monate'],['all','Gesamt']]).map(([k,l])=>`<button role="tab" aria-selected="${S.range===k}" class="${S.range===k?'on':''}" data-act="range" data-r="${k}">${l}</button>`).join('')}</div>
       <div class="chartbox" data-chart="weight" style="height:252px"></div>
-      <div class="legend"><span><i></i>Trend</span><span><i style="width:6px;height:6px;border-radius:3px;background:var(--ink-3)"></i>Tageswert</span>${STARTS.length?'<span><i class="pm"></i>Periodenbeginn</span>':''}</div>
-      ${lastFat||lastMus?`<div class="kv">${lastFat?`<div><span>Körperfett</span><b>${nf(lastFat.fat)} %</b></div>`:''}${lastMus?`<div><span>Muskelmasse</span><b>${nf(lastMus.mus)} kg</b></div>`:''}<div><span>Stand</span><b>${dm((lastFat||lastMus).d)}</b></div></div>`:''}
+      <div class="legend"><span><i></i>${S.range==='ziel'&&t?'Wochentief':'Trend'}</span><span><i style="width:6px;height:6px;border-radius:3px;background:var(--ink-3)"></i>Tageswert</span>${t?'<span><i class="dash"></i>Plan</span>':''}${STARTS.length?'<span><i class="pm"></i>Periodenbeginn</span>':''}${Object.values(DAYS).some(x=>x.feier)?'<span><i class="fe"></i>Feier</span>':''}</div>
     </article>
+    ${goal}
     ${corr}
     ${cyc}
+    ${body}
     <div class="sec-t"><h3>Maße</h3><small>Taille und Hüfte</small></div>
     <article class="card">
       ${mass.length?`<div class="rows">${mass.slice(0,6).map((x,i)=>{const p=mass[i+1];const dt_=p&&x[1]&&p[1]?x[1]-p[1]:null;return `<div class="row"><div><div class="row-t">${wd(x[0])}, ${dm(x[0])}</div><div class="row-s">Hüfte ${x[2]?nf(x[2])+' cm':'?'}${x[3]?' · '+esc(x[3]):''}</div></div><div class="row-v">${x[1]?nf(x[1]):'?'}<small>cm Taille${dt_!=null?' · '+sgn(dt_):''}</small></div></div>`}).join('')}</div>`
@@ -717,10 +891,17 @@ function vEssen(){
   <div class="stack gut">
     <div class="seg" role="tablist" aria-label="Tagesart">${Object.keys(TYPES).map(k=>`<button role="tab" aria-selected="${S.day.type===k}" class="${S.day.type===k?'on':''}" data-act="day" data-d="${k}">${TYPES[k]}</button>`).join('')}</div>
     <article class="card">
-      <div class="wrow" style="align-items:baseline"><div><div class="eyebrow">Gegessen</div><div class="big">${nf(ft.ea[0],0)}<small>kcal</small></div></div><div class="sub" style="text-align:right">Ziel ${nf(tg[0],0)}${lutealPlus()?' (+150)':''}<br>Plan ${nf(ft.pl[0],0)}</div></div>
-      <div class="kbar"><i class="pl" style="width:${Math.min(100,ft.pl[0]/(tg[0]||1)*100)}%"></i><i class="ea" style="width:${Math.min(100,ft.ea[0]/(tg[0]||1)*100)}%"></i></div>
+      <div class="wrow" style="align-items:baseline"><div><div class="eyebrow">Gegessen</div><div class="big">${nf(ft.kc,0)}<small>kcal</small></div></div><div class="sub" style="text-align:right">Ziel ${nf(tg[0],0)}${lutealPlus()?' (+150)':''}<br>Plan ${nf(ft.pl[0],0)}</div></div>
+      ${kcalBar(ft,tg)}
       <div class="macro">${[1,2,3].map(j=>`<div class="mrow"><span>${lab[j-1]}</span><div class="mbar"><i class="pl" style="width:${Math.min(100,ft.pl[j]/(tg[j]||1)*100)}%"></i><i class="ea" style="width:${Math.min(100,ft.ea[j]/(tg[j]||1)*100)}%"></i></div><span class="mval"><b>${nf(ft.ea[j],0)}</b> / ${nf(tg[j],0)} g</span></div>`).join('')}</div>
-      <div class="legend"><span><i></i>gegessen</span><span><i style="background:var(--accent-soft)"></i>geplant</span></div>
+      <div class="legend"><span><i></i>gegessen</span><span><i style="background:var(--accent-soft)"></i>geplant</span>${ft.xk?'<span><i style="background:var(--warn)"></i>Abweichungen</span>':''}</div>
+      ${ft.n>=ft.tot?`<div class="planok">${ic('check',18,2.5)}<span>Alle Mahlzeiten nach Plan</span><button class="link" data-act="asplan" data-off="1">Zurücksetzen</button></div>`
+        :`<button class="btn btn-p wide" data-act="asplan">${ic('check',20,2.5)}Alles wie geplant</button>`}
+    </article>
+    <article class="card">
+      <div class="card-h"><span class="eyebrow">Abweichungen</span><span class="sub" style="font-size:13px">${ft.xk?'+'+nf(ft.xk,0)+' kcal':'zählen mit in die kcal'}</span></div>
+      <div class="chips">${EXTRAS.map(([t,k],i)=>`<button data-act="xadd" data-i="${i}">${esc(t)} <small>${k}</small></button>`).join('')}<button data-act="xown">Eigener Wert</button></div>
+      ${S.day.extras.length?`<div class="xl">${S.day.extras.map((x,i)=>`<div class="xi">${x.f?ic('glass',18):ic('plus',18)}<span>${esc(x.t)}</span><b>${nf(+x.k||0,0)} kcal</b><button class="iconbtn" data-act="xdel" data-i="${i}" aria-label="${esc(x.t)} entfernen">${ic('x',18)}</button></div>`).join('')}</div>`:''}
     </article>
     ${hints.join('')}
     ${dayMeals(plan).map(({m,mi})=>{const c=chosen(mi,m);
@@ -739,6 +920,26 @@ function vEssen(){
       <div class="glasses" aria-hidden="true">${Array.from({length:8},(_,i)=>`<i class="${i<S.day.water?'on':''}"></i>`).join('')}</div>
       <div class="sub" style="font-size:13px">Ein Glas sind 0,5 l. Kaffee und Tee zählen mit.</div>
     </article>
+  </div>`;
+}
+
+function vWoche(){
+  const mon=monday(TODAY),cur=weekData(mon),last=weekData(addD(mon,-7));
+  const list=SPORT.slice().reverse().slice(0,12);
+  const w4=[0,1,2,3].map(i=>weekData(addD(mon,-7*i)));
+  return `
+  <header class="hdr gut"><div class="eyebrow">KW ${isoWeek(TODAY)}</div>
+    <div class="hdr-row"><h1 class="h1">Woche</h1><button class="btn btn-p sm" data-act="sport">${ic('plus',18)}Sport</button></div></header>
+  <div class="stack gut">
+    ${weekCard(cur,'Diese Woche')}
+    ${weekCard(last,'Letzte Woche')}
+    <div class="sec-t"><h3>Sport</h3><small>letzte vier Wochen</small></div>
+    <article class="card">
+      <div class="kv"><div><span>Kraft</span><b>${sum(w4.map(x=>x.kraft))}<small> von 8</small></b></div><div><span>Laufen</span><b>${(k=>nf(k,k%1?1:0))(sum(w4.map(x=>x.km)))}<small> km</small></b></div><div><span>Yoga</span><b>${sum(w4.map(x=>x.yoga))}</b></div></div>
+      ${list.length?`<div class="xl">${list.map(x=>`<div class="xi sp">${ic(SPORTS[x.art]?SPORTS[x.art].ic:'bolt',18)}<span>${esc(SPORTS[x.art]?SPORTS[x.art].n:'Sport')}<small>${wd(x.d)}, ${dm(x.d)}${x.note?' · '+esc(x.note):''}</small></span><b>${x.km?nf(x.km,x.km%1?1:0)+' km':x.min?x.min+' min':''}</b><button class="iconbtn" data-act="spdel" data-id="${esc(x.id)}" aria-label="${esc(sportLabel(x))} am ${dm(x.d)} löschen">${ic('x',18)}</button></div>`).join('')}</div>`
+        :'<p class="sub" style="margin:0">Noch nichts eingetragen. Nach dem Training kurz auf „Sport“ tippen, dann zählt es hier und im Wochenrückblick.</p>'}
+    </article>
+    <p class="foot">${ic('sync',16)}Landet in deinem Sheet im Tab „App_Sport“.</p>
   </div>`;
 }
 
@@ -821,6 +1022,31 @@ function vSheet(){
     <p class="sub" style="margin:0">Taille: auf Höhe des Bauchnabels, entspannt ausatmen. Hüfte: an der breitesten Stelle. Morgens, vor dem Frühstück.${CYC&&(CYC.cd<5||CYC.cd>10)?' Am vergleichbarsten sind die Werte an Zyklustag 5 bis 10.':''}</p>
     <button class="btn btn-p wide" data-act="savemass">Speichern</button>`;
   }
+  if(sh.type==='extra'){
+    label='Eigene Abweichung';
+    body=`<div class="sheet-h"><div><div class="eyebrow">Essen · ${dm(TODAY)}</div><h3>Abweichung</h3></div><button class="iconbtn" data-act="close" aria-label="Schließen">${ic('x',22)}</button></div>
+    <label class="fld"><span>Was?</span><input id="x-t" placeholder="Zum Beispiel: Pizza" value="${esc(sh.t||'')}"></label>
+    <div class="wedit"><button data-act="xstep" data-v="-50" aria-label="50 kcal weniger">${ic('minus',24,2.5)}</button>
+      <label><input id="x-k" inputmode="numeric" aria-label="Kalorien" value="${sh.k}"><span>kcal</span></label>
+      <button data-act="xstep" data-v="50" aria-label="50 kcal mehr">${ic('plus',24,2.5)}</button></div>
+    <p class="sub" style="margin:0">Grob geschätzt reicht. Ein Stück Kuchen hat etwa 350, ein Glas Wein 150, eine Hand voll Nüsse 200 kcal.</p>
+    <button class="btn btn-p wide" data-act="xsave">Hinzufügen</button>`;
+  }
+  if(sh.type==='sport'){
+    label='Sport eintragen';const km=sh.art==='lauf'||sh.art==='rad';
+    body=`<div class="sheet-h"><div><div class="eyebrow">${dlong(sh.d)}</div><h3>Sport</h3></div><button class="iconbtn" data-act="close" aria-label="Schließen">${ic('x',22)}</button></div>
+    <div class="chips" role="group" aria-label="Art">${Object.keys(SPORTS).map(k=>`<button class="${sh.art===k?'on':''}" data-act="spset" data-v="${k}" aria-pressed="${sh.art===k}">${SPORTS[k].n}</button>`).join('')}</div>
+    <div class="eyebrow">Dauer</div>
+    <div class="wedit"><button data-act="spstep" data-f="min" data-v="-5" aria-label="5 Minuten weniger">${ic('minus',24,2.5)}</button>
+      <label><input id="sp-min" inputmode="numeric" aria-label="Dauer in Minuten" value="${sh.min}"><span>min</span></label>
+      <button data-act="spstep" data-f="min" data-v="5" aria-label="5 Minuten mehr">${ic('plus',24,2.5)}</button></div>
+    ${km?`<div class="eyebrow">Strecke</div>
+    <div class="wedit"><button data-act="spstep" data-f="km" data-v="-0.5" aria-label="einen halben Kilometer weniger">${ic('minus',24,2.5)}</button>
+      <label><input id="sp-km" inputmode="decimal" aria-label="Strecke in km" value="${nf(sh.km,sh.km%1?1:0)}"><span>km</span></label>
+      <button data-act="spstep" data-f="km" data-v="0.5" aria-label="einen halben Kilometer mehr">${ic('plus',24,2.5)}</button></div>`:''}
+    <label class="fld"><span>Notiz, wenn du magst</span><input id="sp-note" value="${esc(sh.note||'')}" placeholder="Zum Beispiel: Beine, ging gut"></label>
+    <button class="btn btn-p wide" data-act="spsave">Speichern</button>`;
+  }
   if(sh.type==='settings'){
     const e=S.state.eufy||{};label='Einstellungen';
     const last=e.last?new Date(e.last):null;
@@ -840,14 +1066,14 @@ function vSheet(){
 /* ============ Rendern ============ */
 let lastKey='',appEl;
 function tabbar(){
-  const t=[['heute','home','Heute'],['gewicht','scale','Gewicht'],['essen','food','Essen'],['zyklus','ring','Zyklus']];
+  const t=[['heute','home','Heute'],['gewicht','scale','Gewicht'],['essen','food','Essen'],['zyklus','ring','Zyklus'],['woche','chart','Woche']];
   return `<nav class="tabbar" aria-label="Bereiche">${t.map(([k,i,l])=>`<button class="tab ${S.tab===k?'on':''}" data-act="tab" data-tab="${k}" aria-current="${S.tab===k}">${ic(i,24)}${l}</button>`).join('')}</nav>`;
 }
 function render(){
   if(!S.state)return;
   const sc=appEl.querySelector('.scroll');const top=sc?sc.scrollTop:0;
   const key=S.tab;
-  const views={heute:vHeute,gewicht:vGewicht,essen:vEssen,zyklus:vZyklus};
+  const views={heute:vHeute,gewicht:vGewicht,essen:vEssen,zyklus:vZyklus,woche:vWoche};
   appEl.innerHTML=`<div class="scroll">${views[S.tab]()}</div>${tabbar()}`+vSheet()+(S.toast?`<div class="toast ${S.toast.err?'err':''}" role="status">${ic(S.toast.err?'warn':'check',20,2.5)}<span>${esc(S.toast.msg)}</span></div>`:'');
   const sc2=appEl.querySelector('.scroll');if(sc2&&key===lastKey)sc2.scrollTop=top;lastKey=key;
   mountCharts();updateSyncChip();
@@ -856,11 +1082,11 @@ function toast(msg,err){S.toast={msg,err};render();clearTimeout(toast.t);toast.t
 
 /* ============ Diagramme ============ */
 function lineChart(el,o){
-  const W=Math.max(240,el.clientWidth),Hh=el.clientHeight||220,pl=6,pr=40,pt=28,pb=o.strip?56:28;
-  const main=o.main,dots=o.dots||[];if(main.length<2){el.innerHTML='';return}
-  const xs=main.map(p=>p.x),ys=main.map(p=>p.y).concat(dots.map(p=>p.y));
-  const x0=Math.min(...xs),x1=Math.max(...xs);
-  let lo=Math.min(...ys),hi=Math.max(...ys);const span=hi-lo;const step=span>14?4:span>7?2:span>3?1:0.5;
+  const W=Math.max(240,el.clientWidth),Hh=el.clientHeight||220,pl=6,pr=40,pt=o.fe&&o.fe.length?34:28,pb=o.strip?56:28;
+  const main=o.main,dots=o.dots||[],plan=o.plan||[];if(main.length<2){el.innerHTML='';return}
+  const xs=main.map(p=>p.x).concat(plan.map(p=>p.x)),ys=main.map(p=>p.y).concat(dots.map(p=>p.y)).concat(plan.map(p=>p.y));
+  const x0=o.xmin!=null?o.xmin:Math.min(...xs),x1=o.xmax!=null?o.xmax:Math.max(...xs);
+  let lo=Math.min(...ys),hi=Math.max(...ys);const span=hi-lo;const step=o.step||(span>14?4:span>7?2:span>3?1:0.5);
   lo=Math.floor((lo-step*0.2)/step)*step;hi=Math.ceil((hi+step*0.2)/step)*step;
   const X=x=>pl+(x-x0)/((x1-x0)||1)*(W-pl-pr),Y=y=>pt+(hi-y)/((hi-lo)||1)*(Hh-pt-pb);
   let g='';
@@ -868,11 +1094,13 @@ function lineChart(el,o){
   for(const t of o.xticks||[]){if(t.x<x0||t.x>x1)continue;const xx=X(t.x);const an=xx<24?'start':xx>W-pr-16?'end':'middle';g+=`<text class="ax" x="${xx.toFixed(1)}" y="${Hh-6}" text-anchor="${an}">${t.l}</text>`}
   let strip='';
   if(o.strip){const sy=Hh-pb+10;for(const s of o.strip){const a=Math.max(x0,s.a),b=Math.min(x1,s.b);if(b<=a)continue;const xa=X(a),xb=X(b);strip+=`<rect class="ph ${s.cur?'cur':''}" x="${(xa+1).toFixed(1)}" y="${sy}" width="${Math.max(0,xb-xa-2).toFixed(1)}" height="20" rx="4"/>`;if(xb-xa>60)strip+=`<text class="phl ${s.cur?'cur':''}" x="${(xa+8).toFixed(1)}" y="${sy+14}">${esc(s.l)}</text>`}}
-  const marks=(o.marks||[]).filter(x=>x>=x0&&x<=x1).map(x=>`<circle class="pmark" cx="${X(x).toFixed(1)}" cy="${(Hh-pb-4).toFixed(1)}" r="4"/>`).join('');
+  const marks=(o.marks||[]).filter(x=>x>=x0&&x<=x1).map(x=>`<circle class="pmark" cx="${X(x).toFixed(1)}" cy="${(Hh-pb-4).toFixed(1)}" r="4"/>`).join('')
+    +(o.fe||[]).filter(x=>x>=x0&&x<=x1).map(x=>`<circle class="fe" cx="${X(x).toFixed(1)}" cy="${pt-16}" r="3.5"/>`).join('');
+  const pg=plan.length>1?`<path class="planl" d="${plan.map((p,i)=>(i?'L':'M')+X(p.x).toFixed(1)+' '+Y(p.y).toFixed(1)).join('')}"/>`+plan.filter(p=>p.goal&&p.x>=x0&&p.x<=x1).map(p=>`<circle class="pgoal" cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="5"/>`).join(''):'';
   const path=main.map((p,i)=>(i?'L':'M')+X(p.x).toFixed(1)+' '+Y(p.y).toFixed(1)).join('');
   const area=path+`L${X(main[main.length-1].x).toFixed(1)} ${Hh-pb}L${X(main[0].x).toFixed(1)} ${Hh-pb}Z`;
   const L=main[main.length-1];
-  el.innerHTML=`<svg class="chart" width="${W}" height="${Hh}" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${esc(o.label)}">${g}${strip}<path class="area" d="${area}"/>${dots.map(p=>`<circle class="rawdot" cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="${o.dotR||2.2}"/>`).join('')}<path class="line" d="${path}"/>${marks}<circle class="enddot" cx="${X(L.x).toFixed(1)}" cy="${Y(L.y).toFixed(1)}" r="6"/><line class="xh" x1="0" x2="0" y1="${pt-4}" y2="${Hh-pb}" visibility="hidden"/><circle class="xd" r="6" visibility="hidden"/><rect x="0" y="0" width="${W}" height="${Hh}" fill="transparent"/></svg><div class="tip" hidden></div>`;
+  el.innerHTML=`<svg class="chart" width="${W}" height="${Hh}" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${esc(o.label)}">${g}${strip}<path class="area" d="${area}"/>${pg}${dots.map(p=>`<circle class="rawdot" cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="${o.dotR||2.2}"/>`).join('')}<path class="line" d="${path}"/>${marks}<circle class="enddot" cx="${X(L.x).toFixed(1)}" cy="${Y(L.y).toFixed(1)}" r="6"/><line class="xh" x1="0" x2="0" y1="${pt-4}" y2="${Hh-pb}" visibility="hidden"/><circle class="xd" r="6" visibility="hidden"/><rect x="0" y="0" width="${W}" height="${Hh}" fill="transparent"/></svg><div class="tip" hidden></div>`;
   const svg=el.querySelector('svg'),xh=el.querySelector('.xh'),xd=el.querySelector('.xd'),tip=el.querySelector('.tip');
   const show=e=>{const r=svg.getBoundingClientRect();const px=e.clientX-r.left;let bi=0,bd=1e9;main.forEach((p,i)=>{const dd=Math.abs(X(p.x)-px);if(dd<bd){bd=dd;bi=i}});const p=main[bi];const cx=X(p.x),cy=Y(p.y);
     xh.setAttribute('x1',cx);xh.setAttribute('x2',cx);xh.setAttribute('visibility','visible');xd.setAttribute('cx',cx);xd.setAttribute('cy',cy);xd.setAttribute('visibility','visible');
@@ -883,17 +1111,26 @@ function lineChart(el,o){
 // Zyklustag zu einem Datum (für den Tooltip)
 const cdAt=d=>{let s=null;for(const x of STARTS)if(x<=d)s=x;return s?diffD(s,d)+1:null};
 function mountCharts(){
+  const lEl=appEl.querySelector('[data-chart="lean"]');
+  if(lEl){const fp=WT.filter(p=>p.fat&&p.v!=null).map(p=>({d:p.d,y:p.v*(1-p.fat/100)}));
+    const sm=fp.map(p=>{const w=fp.filter(q=>q.d<=p.d&&q.d>=addD(p.d,-6));return{x:dt(p.d),y:avg(w.map(q=>q.y)),d:p.d,raw:p.y}});
+    const ticks=[];if(fp.length){let m=monday(fp[0].d);if(m<fp[0].d)m=addD(m,7);const stp=diffD(fp[0].d,TODAY)>70?28:7;for(;m<=TODAY;m=addD(m,stp))ticks.push({x:dt(m),l:dm(m)})}
+    lineChart(lEl,{main:sm,dots:fp.map(p=>({x:dt(p.d),y:p.y})),xticks:ticks,step:1,label:'Fettfreie Masse, Schnitt über sieben Tage',dotR:3,tip:q=>`<b>${wd(q.d)}, ${dm(q.d)}</b> · ${nf(q.raw)} kg fettfrei<br>Schnitt 7 Tage ${nf(q.y)} kg`})}
   const wEl=appEl.querySelector('[data-chart="weight"]');
   if(wEl){
-    const span={'4w':27,'3m':90,all:9999}[S.range];const from=addD(TODAY,-span);
+    const t=trackNow(),zr=S.range==='ziel'&&t;
+    const from=zr?t.P.s:addD(TODAY,-({'4w':27,'3m':90,all:9999}[S.range]||90)),to=zr?t.P.e:TODAY;
     const pts=WT.filter(p=>p.d>=from&&p.d<=TODAY&&p.t!=null);
     const ticks=[];
-    if(S.range==='4w'&&pts.length){let m=monday(pts[0].d);if(m<pts[0].d)m=addD(m,7);for(;m<=TODAY;m=addD(m,7))ticks.push({x:dt(m),l:dm(m)})}
+    if((S.range==='4w'||zr)&&pts.length){let m=monday(from);if(m<from)m=addD(m,7);for(;m<=to;m=addD(m,zr?14:7))ticks.push({x:dt(m),l:dm(m)})}
     else if(pts.length){let m=pts[0].d.slice(0,8)+'01';m=addD(m,32).slice(0,8)+'01';while(m<=TODAY){ticks.push({x:dt(m),l:MOS[+m.slice(5,7)-1]});m=addD(m,32).slice(0,8)+'01'}}
     const cur=phaseAt(TODAY);
-    const strip=PHASES.filter(p=>p.s<=TODAY).map(p=>({a:dt(p.s),b:dt(p.e&&p.e<TODAY?p.e:TODAY)+DAY,l:p.n.replace(' Diät',''),cur:p===cur}));
-    lineChart(wEl,{main:pts.map(p=>({x:dt(p.d),y:p.t,p})),dots:pts.filter(p=>p.v!=null).map(p=>({x:dt(p.d),y:p.v})),xticks:ticks,strip,marks:STARTS.map(dt),label:'Gewichtsverlauf mit Trendlinie und Periodenbeginnen',dotR:S.range==='4w'?3:2.2,
-      tip:q=>{const z=cdAt(q.p.d);return `<b>${wd(q.p.d)}, ${dm(q.p.d)}</b> · ${q.p.v!=null?nf(q.p.v)+' kg':'nicht gewogen'}${z?' · Zyklustag '+z:''}<br>Trend ${nf(q.p.t)} kg${q.p.tags.length?' · '+esc(q.p.tags.join(', ')):''}`}});
+    const strip=PHASES.filter(p=>p.s<=to).map(p=>({a:dt(p.s),b:dt(p.e&&p.e<to?p.e:to)+DAY,l:p.n.replace(' Diät',''),cur:p===cur}));
+    let plan=[];if(t){const end=zr?t.P.e:TODAY<t.P.e?TODAY:t.P.e;plan=[{x:dt(t.P.s),y:t.P.a},{x:dt(end),y:planAt(t.P,end),goal:end===t.P.e}]}
+    const fe=Object.values(DAYS).filter(x=>x.feier).map(x=>dt(x.d));
+    const main=zr?pts.filter(p=>p.d>=t.P.s).map(p=>{const lw=weekLow(p.d);return lw?{x:dt(p.d),y:lw.kg,p,low:true}:null}).filter(Boolean):pts.map(p=>({x:dt(p.d),y:p.t,p}));
+    lineChart(wEl,{main,dots:pts.filter(p=>p.v!=null).map(p=>({x:dt(p.d),y:p.v})),plan,fe,xticks:ticks,strip,marks:STARTS.map(dt),xmin:dt(from),xmax:zr?dt(to):null,label:'Gewichtsverlauf mit Trendlinie und Periodenbeginnen'+(plan.length?' und Zielpfad':''),dotR:S.range==='4w'||zr?3:2.2,
+      tip:q=>{const z=cdAt(q.p.d),pl=t&&q.p.d>=t.P.s?planAt(t.P,q.p.d):null;return `<b>${wd(q.p.d)}, ${dm(q.p.d)}</b> · ${q.p.v!=null?nf(q.p.v)+' kg':'nicht gewogen'}${z?' · Zyklustag '+z:''}${waterDay(q.p.d)?' · Wasser-Phase':''}<br>${q.low?'Wochentief '+nf(q.y):'Trend '+nf(q.p.t)} kg${pl!=null?' · Plan '+nf(pl)+' kg':''}${DAYS[q.p.d]&&DAYS[q.p.d].feier?' · Feier':''}${q.p.tags.length?' · '+esc(q.p.tags.join(', ')):''}`}});
   }
 }
 
@@ -928,11 +1165,34 @@ const A={
    const st=S.state;st.weights=st.weights.filter(w=>w[0]!==TODAY);const old=wAt(TODAY);st.weights.push([TODAY,v,old?old.fat:null,old?old.mus:null,'manuell',tags.join(', ')]);LS.set('state',st);ingest(st);
    enqueue('saveWeight',[TODAY,v,tags],'w-'+TODAY);toast(`${nf(v)} kg gespeichert · Trend ${nf(trendAt(TODAY))} kg`)},
  close:()=>{S.sheet=null;render()},
+ asplan:d=>{const pl=curPlan();if(!pl)return;dayMeals(pl).forEach(({mi})=>{const x=S.day.meals[mi]=S.day.meals[mi]||{};x.eaten=!d.off});saveDay();render();if(!d.off)toast('Alle Mahlzeiten nach Plan eingetragen')},
+ xadd:d=>{const[t,k,f]=EXTRAS[+d.i];S.day.extras.push(f?{t,k,f:true}:{t,k});saveDay();render()},
+ xown:()=>{S.sheet={type:'extra',t:'',k:300};render();setTimeout(()=>{const i=document.getElementById('x-t');if(i)i.focus()},50)},
+ xstep:d=>{const i=document.getElementById('x-k');const cur=parseInt(i.value,10);S.sheet.k=Math.max(0,(isNaN(cur)?S.sheet.k:cur)+ +d.v);S.sheet.t=document.getElementById('x-t').value;i.value=S.sheet.k},
+ xsave:()=>{const k=parseInt(document.getElementById('x-k').value,10),t=document.getElementById('x-t').value.trim()||'Abweichung';if(!(k>0&&k<5000)){document.getElementById('x-k').focus();return}S.day.extras.push({t:t.slice(0,40),k});S.sheet=null;saveDay();render()},
+ xdel:d=>{S.day.extras.splice(+d.i,1);saveDay();render()},
+ sport:d=>{const a=SPORTS[d.a]?d.a:SPORTS[S.day.type]?S.day.type:'kraft';S.sheet={type:'sport',d:TODAY,art:a,min:SPORTS[a].min,km:SPORTS[a].km||0,note:''};render()},
+ spset:d=>{spRead();const was=S.sheet.art;S.sheet.art=d.v;if(S.sheet.min===SPORTS[was].min)S.sheet.min=SPORTS[d.v].min;if(SPORTS[d.v].km&&!S.sheet.km)S.sheet.km=SPORTS[d.v].km;render()},
+ spstep:d=>{spRead();const f=d.f;S.sheet[f]=Math.max(0,Math.round((S.sheet[f]+ +d.v)*10)/10);render()},
+ spsave:()=>{spRead();const sh=S.sheet;if(!(sh.min>0)){const i=document.getElementById('sp-min');if(i)i.focus();return}
+   const x={id:'s'+Date.now().toString(36),d:sh.d,art:sh.art,min:Math.round(sh.min),km:(sh.art==='lauf'||sh.art==='rad')&&sh.km>0?sh.km:null,note:sh.note.trim().slice(0,200)};
+   S.sheet=null;S.state.sport=(S.state.sport||[]).filter(y=>y.id!==x.id).concat([x]);LS.set('state',S.state);
+   enqueue('saveSport',[JSON.stringify(x)],'sp-'+x.id);SPORT=mergeSport(S.state.sport);
+   if(x.d===TODAY&&SPORTS[x.art].type&&S.day.type!==SPORTS[x.art].type){S.day.type=SPORTS[x.art].type;saveDay()}
+   toast(`${sportLabel(x)} eingetragen`)},
 };
+/** Liest die Eingabefelder des Sport-Fensters, damit beim Neuzeichnen nichts verloren geht. */
+function spRead(){const sh=S.sheet;if(!sh||sh.type!=='sport')return;const g=id=>document.getElementById(id);
+  const m=parseInt((g('sp-min')||{}).value,10);if(!isNaN(m))sh.min=Math.max(0,Math.min(600,m));
+  const k=parseFloat(String((g('sp-km')||{}).value||'').replace(',','.'));if(!isNaN(k))sh.km=Math.max(0,Math.min(200,k));
+  if(g('sp-note'))sh.note=g('sp-note').value}
+// Löschen eines Sport-Eintrags mit zweitem Tippen
+A.spdel=d=>{const x=SPORT.find(y=>y.id===d.id);if(!x)return;if(A._spArm!==d.id){A._spArm=d.id;toast(`Nochmal tippen, um ${sportLabel(x)} am ${dm(x.d)} zu löschen`);setTimeout(()=>{if(A._spArm===d.id)A._spArm=null},3500);return}
+  A._spArm=null;S.state.sport=(S.state.sport||[]).filter(y=>y.id!==x.id);LS.set('state',S.state);enqueue('saveSport',[JSON.stringify({id:x.id,d:x.d,del:true})],'sp-'+x.id);SPORT=mergeSport(S.state.sport);toast(`${SPORTS[x.art]?SPORTS[x.art].n:'Sport'} am ${dm(x.d)} gelöscht`)};
 // Löschen eines Periodenbeginns mit zweitem Tippen
 A.perdel=d=>{if(A._delArm===d.d){A._delArm=null;setPeriode(d.d,false);toast(`Beginn am ${dm(d.d)} gelöscht`);return}A._delArm=d.d;toast(`Nochmal tippen, um den ${dm(d.d)} zu löschen`);setTimeout(()=>{if(A._delArm===d.d)A._delArm=null},3500)};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const f=A[t.dataset.act];if(f){e.preventDefault();f(t.dataset,e)}});
-document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('tap')){e.preventDefault();e.target.click();return}if(e.key==='Escape'&&S.sheet){S.sheet=null;render()}if(e.key==='Enter'&&e.target.id==='w-input')A.savew()});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('tap')){e.preventDefault();e.target.click();return}if(e.key==='Escape'&&S.sheet){S.sheet=null;render()}if(e.key==='Enter'&&e.target.id==='w-input')A.savew();if(e.key==='Enter'&&(e.target.id==='x-k'||e.target.id==='x-t'))A.xsave();if(e.key==='Enter'&&/^sp-/.test(e.target.id||''))A.spsave()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){flush();if(S.state&&!S.sheet)reload(true)}});
 let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(mountCharts,120)});
 
