@@ -380,6 +380,48 @@ button.chip{cursor:pointer}
 .massedit input:focus{outline:none}
 .chart .pmark{fill:var(--c-men)}
 .legend i.pm{width:8px;height:8px;border-radius:4px;background:var(--c-men)}
+.fneu{display:grid;gap:12px}.fnrow{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center}.fnrow img{width:96px;height:128px;object-fit:cover;border-radius:12px}.fnrow>div{display:grid;gap:8px}
+.seg.sm button{min-height:36px;font-size:13px;padding:0 2px}.seg button:disabled{opacity:.35}
+.fset{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.fset.big{grid-template-columns:1fr 1fr}
+.fslot{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:clip;background:var(--surface-2);display:grid;place-content:center;justify-items:center;gap:4px;color:var(--ink-3)}
+.fslot.leer{border:1.5px dashed var(--line)}.fslot.leer span{font-size:12px;font-weight:600;color:var(--ink-2)}.fslot.leer small{font-size:11px}
+.fslot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.fslot img+span{position:absolute;left:4px;bottom:4px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;font-weight:600;padding:2px 6px;border-radius:6px}
+.cmp4{display:grid;gap:12px}.cmp4-r{display:grid;gap:6px}.cmp4-r b{font-size:13px;font-weight:600;color:var(--ink-2)}.cmp4-r>div,.cmp4-k{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cmp4-r img,.cmp4-leer{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:var(--surface-2);display:block}.cmp4-leer{display:grid;place-items:center;color:var(--ink-3);font-size:13px}
+.cmp4-k span{font-size:13px;font-weight:600;text-align:center}
+.cmp{position:relative;height:min(58vh,calc((100vw - 40px)*4/3));min-height:min(58vh,calc((100vw - 40px)*4/3));border-radius:18px;overflow:hidden;background:var(--surface-2);justify-self:center;width:100%}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cmp-l{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);transform:translateX(-1px)}
+.cmp-t{position:absolute;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:600;padding:4px 8px;border-radius:8px}
+.cmp-t.l{left:10px}.cmp-t.r{right:10px}
+.cmp-r{width:100%;accent-color:var(--accent)}
+.items .it{width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:3px 0;min-height:28px;align-items:center;cursor:pointer}
+.items .it.off span:first-child{text-decoration:line-through;color:var(--ink-3)}
+.items .it.off span:last-child{color:var(--warn)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.items .it{display:flex;justify-content:space-between;gap:12px}
+.ftermin{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:8px 0;color:var(--ink)}.ftermin+.ftermin{border-top:1px solid var(--line)}
+.ftermin img,.ftermin .ph0{width:48px;height:64px;border-radius:10px;object-fit:cover;background:var(--surface-2);flex:none;display:grid;place-items:center;color:var(--ink-3)}
+.ftermin span{flex:1;display:grid}.ftermin b{font-weight:600}.ftermin small{font-size:13px;color:var(--ink-3)}
+.hcurl{font-size:13px;word-break:break-all;background:var(--surface-2);border-radius:12px;padding:10px 12px;color:var(--ink-2)}
+.bars{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;align-items:end;height:72px}.bars i{display:block;background:var(--accent);border-radius:4px 4px 2px 2px}.bars i.leer{background:var(--surface-2)}
+.barsx{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;font-size:11px;color:var(--ink-3);text-align:center;margin-top:-6px}
+.splits{display:grid;gap:6px}.split{display:grid;grid-template-columns:32px 1fr 48px 64px;gap:8px;align-items:center;font-size:14px}.split>span:first-child{color:var(--ink-3);font-size:13px}
+.split .sb{height:10px;border-radius:5px;background:var(--surface-2);overflow:hidden}.split .sb i{display:block;height:100%;background:var(--accent);border-radius:5px}.split .sb i.f{background:var(--good)}
+.split b{font-weight:600;text-align:right}.split small{color:var(--ink-3);font-size:12px;text-align:right;white-space:nowrap}
+.lrow{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 0;min-height:56px;color:var(--ink)}.lrow+.lrow{border-top:1px solid var(--line)}
+.lrow .li{width:40px;height:40px;flex:none;border-radius:12px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center}
+.lrow .lt{flex:1;min-width:0;display:grid}.lrow .lt b{font-weight:600;font-size:15px}.lrow .lt small{font-size:13px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrow .lv{font-family:var(--f-display);font-size:18px;font-weight:600;white-space:nowrap}
+.slrow{display:grid;grid-template-columns:10px 52px 1fr 44px 52px;gap:8px;align-items:center;font-size:14px;min-height:28px}
+.slrow small{color:var(--ink-3);font-size:12px;text-align:right}.slrow b{font-weight:600;text-align:right}
+.slbar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--surface-2)}.slbar i{display:block;height:100%;background:var(--slab-2)}
+.slbar i.t{background:var(--c-lut)}.slbar i.r{background:var(--accent)}.slbar i.l{background:var(--slab-accent);opacity:.55}
+.pdot{width:10px;height:10px;border-radius:50%;background:var(--surface-2)}.pdot.men{background:var(--c-men)}.pdot.fol{background:var(--c-fol)}.pdot.ovu{background:var(--c-ovu)}.pdot.lut{background:var(--c-lut)}
+.ckdots{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}.ckdots span{aspect-ratio:1;border-radius:50%;background:var(--surface-2)}.ckdots .gut{background:var(--good)}.ckdots .mittel{background:var(--c-ovu)}.ckdots .schwach{background:var(--bad)}
+.legend3{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ink-3)}.legend3 i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.tcurve{width:100%;height:120px;display:block}.tcurve .tl{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.tcurve .tg{stroke:var(--line);stroke-width:1}.tcurve .ts{stroke:var(--c-lut);stroke-width:2;stroke-dasharray:4 4}.tcurve text{font-size:11px;fill:var(--ink-3)}.tcurve circle{fill:var(--accent)}
+.whead .seg{margin-top:12px}
 </style>
 </head>
 <body>
@@ -410,6 +452,10 @@ const monday=s=>addD(s,-((dO(s).getUTCDay()+6)%7));
 function isoWeek(s){const x=dO(s);const day=(x.getUTCDay()+6)%7;x.setUTCDate(x.getUTCDate()-day+3);const fy=new Date(Date.UTC(x.getUTCFullYear(),0,4));return 1+Math.round(((x-fy)/DAY-3+((fy.getUTCDay()+6)%7))/7)}
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmtT=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const fmtD=s=>wd(s)+', '+dm(s);
+const hmin=m=>{const r=Math.round(m);return Math.floor(r/60)+':'+String(r%60).padStart(2,'0')};
+const hmAt=ms=>{try{const p=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'Europe/Berlin'}).formatToParts(new Date(ms));const g=t=>((p.find(x=>x.type===t)||{}).value||'00');return g('hour')+':'+g('minute')}catch(e){return ''}};
+const ruhe=x=>x&&(x.rhr||x.nacht)||null;
 
 /* ============ Icons ============ */
 const IC={
@@ -417,6 +463,9 @@ const IC={
  scale:'<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M8.3 10.5a3.7 3.7 0 0 1 7.4 0"/><path d="m12 10.5 1.7-2"/>',
  food:'<path d="M7 3.5v17M4.5 3.5V8a2.5 2.5 0 0 0 5 0V3.5M17 20.5v-17c-2.2.8-3.5 3.3-3.5 7.5H17"/>',
  ring:'<path d="M19.4 9A8 8 0 1 1 12 4"/><circle cx="16.5" cy="5.5" r="1.8"/>',
+ heart:'<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/>',
+ moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+ camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
  check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
  plus:'<path d="M12 5v14M5 12h14"/>',
  minus:'<path d="M5 12h14"/>',
@@ -443,8 +492,9 @@ const ic=(n,s=20,w=2)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 
 const LS={get(k,d){try{const v=localStorage.getItem('fs-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('fs-'+k,JSON.stringify(v))}catch(e){}}};
 
 /* ============ Zustand ============ */
-const S={tab:'heute',range:LS.get('range','3m'),sheet:null,toast:null,day:null,state:null,queue:LS.get('queue',[]),syncing:false};
+const S={wseg:'zyklus',dayHeute:null,tab:'heute',range:LS.get('range','3m'),sheet:null,toast:null,day:null,state:null,queue:LS.get('queue',[]),syncing:false};
 let TODAY,WT=[],PHASES=[],STARTS=[],DAYS={},CYC=null,SPORT=[];
+const GH=()=>(S.state&&S.state.gesundheit)||[],ghAt=d=>GH().find(x=>x.d===d)||null;
 const localToday=()=>{try{return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin'}).format(new Date())}catch(e){return iso(Date.now())}};
 // Tagesart: Kraft Mo und Mi, Yoga Do, Laufen am Wochenende (Standard Samstag)
 const TYPES={kraft:'Kraft',lauf:'Laufen',yoga:'Yoga',frei:'Frei'};
@@ -457,7 +507,7 @@ const SPORTS={kraft:{n:'Kraft',ic:'dumbbell',min:60,type:'kraft'},lauf:{n:'Laufe
 function mergeSport(list){let out=(list||[]).slice();for(const q of S.queue)if(q.fn==='saveSport'){try{const x=JSON.parse(q.args[0]);out=out.filter(y=>y.id!==x.id);if(!x.del)out.push(x)}catch(e){}}return out.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0)}
 
 function ingest(st){
-  S.state=st;const lt=localToday();TODAY=st.today>lt?st.today:lt;
+  S.state=st;S.dayHeute=null;const lt=localToday();TODAY=st.today>lt?st.today:lt;
   PHASES=(st.phases||[]).map(p=>({n:p.name,s:p.start,e:p.end,tab:p.tab,rate:p.rate,ziel:p.ziel}));
   const byDate={};for(const w of st.weights)byDate[w[0]]={v:w[1],fat:w[2],mus:w[3],src:w[4],tags:w[5]?String(w[5]).split(/\s*,\s*/).filter(Boolean):[]};
   const dates=Object.keys(byDate).sort();WT=[];
@@ -529,6 +579,66 @@ function cycle(){
   return{st,lens,valid,avgLen,last,cd,ovu,next,toNext,phase,overdue,water,rises,pattern,cmp,peri};
 }
 const phInfo=()=>CYC?PH[CYC.phase]:null;
+/** Zyklustag und Phase an einem beliebigen Tag: mit der echten Länge, wenn der nächste Beginn schon bekannt ist */
+function cycAt(d){let a=null,b=null;for(const x of STARTS){if(x<=d)a=x;else if(!b)b=x}if(!a)return null;
+  const L=b?diffD(a,b):(CYC?CYC.avgLen:28),cd=diffD(a,d)+1;if(cd>Math.max(L,40))return null;const ovu=Math.max(10,L-14);
+  return{cd,L,ph:cd<=5?'men':cd<ovu-1?'fol':cd<=ovu+1?'ovu':'lut',a,b}}
+const zweiteHaelfte=ph=>ph==='lut';
+/** Nachtpuls und HRV je Zyklushälfte: Nach dem Eisprung steigt der Puls oft um 2 bis 4 Schläge, die HRV sinkt. Das ist Progesteron, kein Stress. */
+function phasenWerte(f){const g=GH().filter(x=>f(x)!=null&&x.d<TODAY),fo=[],lu=[];for(const x of g){const z=cycAt(x.d);if(!z)continue;(z.ph==='lut'?lu:z.ph==='fol'?fo:[]).push(f(x))}
+  return fo.length>=4&&lu.length>=4?{fol:avg(fo),lut:avg(lu),n:fo.length+lu.length}:null}
+/** Normalwert für die aktuelle Phase: Mittel der gleichen Phase aus den letzten Zyklen, sonst der allgemeine Median */
+function nachtNormal(d){const z=cycAt(d),a=GH().filter(x=>x.d<d&&x.d>=addD(d,-120)&&ruhe(x)).map(x=>({v:ruhe(x),z:cycAt(x.d)}));
+  const gl=z?a.filter(x=>x.z&&(x.z.ph==='lut')===(z.ph==='lut')).map(x=>x.v):[];const all=a.map(x=>x.v).sort((p,q)=>p-q);
+  if(gl.length>=5)return{v:Math.round(avg(gl)),phase:true};return all.length>=5?{v:all[Math.floor(all.length/2)],phase:false}:null}
+function nachtText(g){const v=ruhe(g);if(!v)return'';const n=nachtNormal(g.d),z=cycAt(g.d);if(!n)return `Nachtpuls ${v}`;const d=v-n.v;
+  return `Nachtpuls ${v}`+(d>=5?`, ${d} über deinem Normalwert${n.phase&&z?' für die '+PH[z.ph].n:''}`:n.phase&&z&&z.ph==='lut'?`, für die zweite Zyklushälfte normal`:', normal')}
+/** Temperatur (Haut von der Uhr oder Basaltemperatur): Anstieg nach dem Eisprung, Regel „3 über 6“ mit 0,2 Grad */
+const tempOf=x=>x.bbt!=null?x.bbt:x.haut!=null?x.haut:null;
+function tempZyklus(a,b){const pts=[];for(let d=a;d<(b||addD(TODAY,1))&&d<=TODAY;d=addD(d,1)){const g=ghAt(d);if(g&&tempOf(g)!=null)pts.push({d,cd:diffD(a,d)+1,t:tempOf(g)})}
+  let shift=null;for(let i=6;i+2<pts.length;i++){const vor=Math.max(...pts.slice(i-6,i).map(p=>p.t)),drei=pts.slice(i,i+3);if(drei.every(p=>p.t>=vor+0.05)&&avg(drei.map(p=>p.t))>=vor+0.2){shift=pts[i];break}}
+  return{pts,shift,luteal:shift&&b?diffD(shift.d,b):null}}
+function lutealKurz(){const st=STARTS;const l=[];for(let i=1;i<st.length;i++){const z=tempZyklus(st[i-1],st[i]);if(z.luteal!=null)l.push(z.luteal)}return l.slice(-3).filter(x=>x<10).length>=2?l.slice(-3):null}
+/** Beschwerden und Blutung, die Sandra am Tag einträgt (im Kurz-Check gespeichert) */
+const SYM=[['kraempfe','Krämpfe'],['kopf','Kopfschmerz'],['brust','Brustspannen'],['reizbar','Reizbar'],['muede','Erschöpft'],['hitze','Hitzewallung'],['schweiss','Nachtschweiß']];
+const FLOW=['leicht','mittel','stark'];
+const flowAt=d=>{const c=(d===TODAY?S.day.check:(DAYS[d]||{}).check)||{},g=ghAt(d);return c.flow||(g&&g.blut)||0};
+/** Muster: an welchen Tagen im Zyklus eine Beschwerde auftaucht, gezählt ab Periodenbeginn oder bis zur nächsten Periode */
+function symMuster(){const out=[];const ds=Object.values(DAYS).filter(x=>x.check&&Array.isArray(x.check.sym));
+  for(const [k,n] of SYM){const occ=ds.filter(x=>x.check.sym.includes(k)).map(x=>{const z=cycAt(x.d);if(!z)return null;return z.b&&x.d>=addD(z.b,-10)?{vor:diffD(x.d,z.b)}:{cd:z.cd}}).filter(Boolean);
+    if(occ.length<3)continue;const vor=occ.filter(o=>o.vor!=null),cd=occ.filter(o=>o.cd!=null),cyc=new Set(ds.filter(x=>x.check.sym.includes(k)).map(x=>{const z=cycAt(x.d);return z&&z.a})).size;
+    let wann;if(vor.length>=occ.length*0.6){const v=vor.map(o=>o.vor).sort((a,b)=>a-b);wann=`meist ${v[0]===v[v.length-1]?v[0]:v[0]+' bis '+v[v.length-1]} ${v[v.length-1]===1?'Tag':'Tage'} vor der Periode`}
+    else{const v=cd.map(o=>o.cd).sort((a,b)=>a-b);wann=v.length?`meist an Zyklustag ${v[0]===v[v.length-1]?v[0]:v[0]+' bis '+v[v.length-1]}`:''}
+    out.push({k,n,x:occ.length,cyc,wann})}
+  return out}
+/** Hinweise, die über Gewicht und Essen hinausgehen. Keine Diagnose, immer mit Verweis auf die Frauenärztin. */
+function frauHinweise(){const c=CYC,ph=phaseAt(TODAY),out=[];if(!c)return out;
+  const diaet=ph&&ph.rate&&ph.rate[1]<0;
+  if(c.overdue&&c.cd>c.avgLen+7)out.push({t:'warn',k:'reds',b:`Periode ${c.cd-c.avgLen} Tage über der Zeit`,x:diaet?'In einer Diät kann das ein Zeichen sein, dass dem Körper Energie fehlt. Erhöhe das Defizit jetzt nicht weiter und iss an Trainingstagen lieber etwas mehr. Bleibt sie weiter aus, mach einen Schwangerschaftstest und sprich mit deiner Frauenärztin.':'Stress, wenig Schlaf oder viel Training können den Zyklus verschieben. Bleibt sie weiter aus, mach einen Schwangerschaftstest und sprich mit deiner Frauenärztin.'});
+  const stark=[...Array(40)].map((_,i)=>addD(TODAY,-i)).filter(d=>flowAt(d)===3).length,laeufe=SPORT.filter(x=>x.art==='lauf'&&x.d>=addD(TODAY,-28)).length;
+  if(stark>=2&&laeufe>=2)out.push({t:'neutral',k:'eisen',b:'Starke Blutung und regelmäßiges Laufen',x:'Beides kostet Eisen. Lass beim nächsten Termin Ferritin bestimmen, unter 30 µg/l lohnt es sich gegenzusteuern. Eisen nur nach Rücksprache nehmen.'});
+  const lk=lutealKurz();if(lk)out.push({t:'neutral',k:'luteal',b:'Kurze zweite Zyklushälfte',x:`Nach dem Temperaturanstieg kam die Periode zuletzt nach ${lk.join(', ')} Tagen. Unter 10 Tagen kann ein Hinweis auf wenig Progesteron sein, das ist ab 40 häufiger. Sprich es bei deiner Frauenärztin an.`});
+  const wj=Object.values(DAYS).filter(x=>x.d>=addD(TODAY,-60)&&x.check&&Array.isArray(x.check.sym)&&(x.check.sym.includes('hitze')||x.check.sym.includes('schweiss'))).length;
+  if(wj>=4)out.push({t:'neutral',k:'wechsel',b:'Hitzewallungen oder Nachtschweiß',x:`An ${wj} Tagen in den letzten zwei Monaten eingetragen. Zusammen mit Zyklusänderungen können das Anzeichen der Wechseljahre sein. Kühles Schlafzimmer, weniger Alkohol am Abend und Krafttraining helfen. Sprich es bei deiner Frauenärztin an.`});
+  return out}
+function heuteKoerper(){const c=S.day.check,sym=Array.isArray(c.sym)?c.sym:[],z=CYC,blut=z&&(z.cd<=7||STARTS.includes(TODAY))||c.flow;
+  return `<article class="card"><div class="card-h"><span class="eyebrow">Körper heute</span><span class="sub" style="font-size:12px">für dein Muster</span></div>
+    ${blut?`<div class="ck-row"><span>Blutung</span><div class="ck-seg" role="group" aria-label="Blutung">${FLOW.map((t,i)=>`<button class="${c.flow===i+1?'on lv'+(2-i):''}" data-act="flow" data-v="${i+1}" aria-pressed="${c.flow===i+1}">${t}</button>`).join('')}</div></div>`:''}
+    <div class="chips">${SYM.map(([k,n])=>`<button class="${sym.includes(k)?'on':''}" data-act="sym" data-k="${k}" aria-pressed="${sym.includes(k)}">${n}</button>`).join('')}</div>
+    <p class="sub" style="margin:0;font-size:13px">Antippen, was du heute merkst. Nach zwei, drei Zyklen zeigt die App, an welchen Tagen es typischerweise kommt.</p></article>`}
+/** Temperaturkurve des laufenden Zyklus: zeigt den Anstieg nach dem Eisprung */
+function tempCard(){if(!CYC)return'';const z=tempZyklus(CYC.last,null);if(z.pts.length<5)return'';
+  const W=320,H=120,pl=8,pr=8,pt=12,pb=22,ts=z.pts.map(p=>p.t),lo=Math.min(...ts)-0.1,hi=Math.max(...ts)+0.1,L=Math.max(CYC.avgLen,z.pts[z.pts.length-1].cd);
+  const X=cd=>pl+(cd-1)/(L-1||1)*(W-pl-pr),Y=t=>pt+(hi-t)/((hi-lo)||1)*(H-pt-pb);
+  const d=z.pts.map((p,i)=>(i?'L':'M')+X(p.cd).toFixed(1)+' '+Y(p.t).toFixed(1)).join('');
+  const bbt=z.pts.some(p=>{const g=ghAt(p.d);return g&&g.bbt!=null});
+  return `<div class="sec-t"><h3>Temperatur</h3><small>${bbt?'Basaltemperatur':'Hauttemperatur der Uhr'}</small></div><article class="card">
+    <svg class="tcurve" viewBox="0 0 ${W} ${H}" role="img" aria-label="Temperaturverlauf im laufenden Zyklus"><line class="tg" x1="${pl}" x2="${W-pr}" y1="${H-pb}" y2="${H-pb}"/>
+      ${z.shift?`<line class="ts" x1="${X(z.shift.cd)}" x2="${X(z.shift.cd)}" y1="${pt}" y2="${H-pb}"/><text x="${X(z.shift.cd)+4}" y="${pt+10}">Anstieg</text>`:''}
+      <path class="tl" d="${d}"/>${z.pts.map(p=>`<circle cx="${X(p.cd).toFixed(1)}" cy="${Y(p.t).toFixed(1)}" r="2.5"/>`).join('')}
+      <text x="${pl}" y="${H-6}">Tag 1</text><text x="${W-pr}" y="${H-6}" text-anchor="end">Tag ${L}</text></svg>
+    <p class="sub" style="margin:0">${z.shift?`Ab Zyklustag ${z.shift.cd} liegt die Temperatur höher. Das passiert nach dem Eisprung durch Progesteron, der Eisprung war also wahrscheinlich um Tag ${Math.max(1,z.shift.cd-1)}.`:'Noch kein Anstieg zu sehen. Nach dem Eisprung steigt die Temperatur um 0,2 bis 0,5 Grad und bleibt bis zur Periode oben.'}</p></article>`}
+
 
 /* ============ Ziel, Rate und Woche, mit Zyklus ============ */
 // Wasser-Tage: die 7 Tage vor einem Periodenbeginn bis Tag 3 der Periode, auch rund um den erwarteten nächsten Beginn
@@ -569,7 +679,7 @@ function weekData(mon){
   const P=zielPfad(phaseAt(bis<TODAY?bis:TODAY)),low=P&&vals.length?weekLow(bis<TODAY?bis:TODAY):null;
   const w={von:mon,bis,schnitt:avg(vals.map(p=>p.v)),vorwoche:avg(pv.map(p=>p.v)),kraft:cnt('kraft'),lauf:cnt('lauf'),yoga:cnt('yoga'),andere:sp.length-cnt('kraft')-cnt('lauf')-cnt('yoga'),
     km:sum(sp.filter(x=>x.art==='lauf').map(x=>+x.km||0)),essenTage:ds.filter(x=>x.n>0).length,tage:days.length,extra:sum(ds.map(x=>+x.kcalExtra||0)),feiern:ds.filter(x=>x.feier).map(x=>wd(x.d)),
-    wasser:days.filter(waterDay).length,low,plan:low?planAt(P,low.d):null};
+    wasser:days.filter(waterDay).length,low,plan:low?planAt(P,low.d):null,schlaf:avg(GH().filter(x=>inW(x.d)&&x.schlaf).map(x=>x.schlaf))};
   w.delta=w.low?Math.round((w.low.kg-w.plan)*10)/10+0:null;
   const up=w.schnitt!=null&&w.vorwoche!=null&&w.schnitt-w.vorwoche>0.1;
   w.tipp=w.tage<7?(w.kraft<2&&w.tage>=3?'Diese Woche fehlt noch eine Krafteinheit.':'Die Woche läuft noch. Der Rückblick kommt am Montag.')
@@ -619,15 +729,35 @@ function optName(o){const part=s=>String(s).split(/\s*[\/(]\s*/)[0].replace(/\s+
 function dayMeals(plan){const pd=planDay(S.day.type),lauf=S.day.type==='lauf';
   return plan.meals.map((m,mi)=>({m,mi})).filter(({m})=>{const only=m.options.every(o=>o.day==='l');return !only||lauf})}
 function mealOpts(m){const pd=planDay(S.day.type);const o=m.options.filter(x=>!x.day||x.day===pd||(x.day==='l'&&S.day.type==='lauf'));return o.length?o:m.options}
-function chosen(mi,m){const opts=mealOpts(m);const st=S.day.meals[mi]||{};let k=st.alt;if(k==null||!opts[k])k=0;return{opts,i:k,o:opts[k],eaten:!!st.eaten}}
+const oidOf=o=>(o.label+'|'+o.items.map(i=>i[0]).join(',')).slice(0,120);
+/** Werte einer Mahlzeit ohne die weggelassenen Zutaten */
+function ohne(o,skip){if(!skip||!skip.length)return o;const w=o.items.filter(i=>skip.includes(i[0]));if(!w.length)return o;
+  const d=[2,3,4,5].map(j=>sum(w.map(i=>+i[j]||0)));return Object.assign({},o,{k:Math.max(0,o.k-d[0]),p:Math.max(0,o.p-d[1]),c:Math.max(0,o.c-d[2]),f:Math.max(0,o.f-d[3])})}
+function chosen(mi,m){let opts=mealOpts(m);const st=S.day.meals[mi]||{};let k=-1,o=null;
+  // Gewählt wird die Mahlzeit selbst, nicht ihre Nummer: wechselt die Tagesart, bleibt sie gleich
+  if(st.oid){o=m.options.find(x=>oidOf(x)===st.oid)||null;if(o){k=opts.indexOf(o);if(k<0){opts=opts.concat([o]);k=opts.length-1}}}
+  if(!o){k=st.alt;if(k==null||!opts[k])k=0;o=opts[k]}
+  const skip=(st.skip||[]).filter(n=>o.items.some(i=>i[0]===n));
+  return{opts,i:k,base:o,o:ohne(o,skip),skip,eaten:!!st.eaten}}
+
 function foodTotals(plan){let pl=[0,0,0,0],ea=[0,0,0,0],n=0;dayMeals(plan).forEach(({m,mi})=>{const c=chosen(mi,m);const v=[c.o.k,c.o.p,c.o.c,c.o.f];pl=pl.map((x,j)=>x+v[j]);if(c.eaten){ea=ea.map((x,j)=>x+v[j]);n++}});
   const xk=sum((S.day.extras||[]).map(x=>+x.k||0));return{pl,ea,n,tot:dayMeals(plan).length,xk,kc:ea[0]+xk}}
 function dayTargets(plan){if(!plan||!plan.targets)return[0,0,0,0];const t=plan.targets;return S.day.type==='lauf'?(t.l||t.t||[0,0,0,0]):planDay(S.day.type)==='t'?(t.t||[0,0,0,0]):(t.r||t.t||[0,0,0,0])}
 const lutealPlus=()=>CYC&&!CYC.overdue&&CYC.phase==='lut'&&CYC.toNext<=10;
-function saveDay(){S.day.dirty=true;LS.set('day',S.day);syncToday();clearTimeout(saveDay.t);saveDay.t=setTimeout(()=>enqueue('saveDay',[TODAY,JSON.stringify({type:S.day.type,meals:S.day.meals,supps:S.day.supps,water:S.day.water,check:S.day.check,extras:S.day.extras})],'day-'+TODAY),900)}
+function saveDay(){const D=S.day.date||TODAY;S.day.dirty=true;if(D===TODAY)LS.set('day',S.day);syncToday();const pl=curPlan(),ft=pl?foodTotals(pl):null,day=S.day;
+  const pay=JSON.stringify({type:day.type,meals:day.meals,supps:day.supps,water:day.water,check:day.check,extras:day.extras,sum:ft?[ft.kc,ft.ea[1],ft.ea[2],ft.ea[3]]:null});
+  clearTimeout(saveDay.t[D]);saveDay.t[D]=setTimeout(()=>enqueue('saveDay',[D,pay],'day-'+D),900)}
+saveDay.t={};
+/** Essen von gestern nachtragen: holt den Tag vom Server und zeigt ihn statt heute, bis du zurückwechselst */
+async function essTag(d){
+  if(d===TODAY){if(S.dayHeute){S.day=S.dayHeute;S.dayHeute=null}render();return}
+  try{const r=JSON.parse(await api('getDay',d)||'null');const x=Object.assign({date:d,type:'',meals:{},supps:{},water:0,check:{},extras:[]},r||{},{date:d});if(!Array.isArray(x.extras))x.extras=[];if(!x.check||typeof x.check!=='object')x.check={};
+    if(!TYPES[x.type]){const sp=SPORT.filter(y=>y.d===d&&SPORTS[y.art]&&SPORTS[y.art].type).pop();x.type=sp?SPORTS[sp.art].type:defaultType(d)}
+    if(!S.dayHeute)S.dayHeute=S.day;S.day=x;render()}
+  catch(e){toast('Gestern lässt sich nur mit Netz nachtragen: '+(e.message||e),true)}}
 /** Hält die Tagesübersicht für Wochenrückblick und Diagramm auch ohne Netz aktuell. */
-function syncToday(){if(!S.day)return;const n=Object.values(S.day.meals||{}).filter(m=>m&&m.eaten).length,ex=S.day.extras||[];
-  DAYS[TODAY]=Object.assign({d:TODAY,check:{},periode:STARTS.includes(TODAY)},DAYS[TODAY]||{},{type:S.day.type,n,kcalExtra:sum(ex.map(x=>+x.k||0)),feier:ex.some(x=>x.f)})}
+function syncToday(){if(!S.day)return;const D=S.day.date||TODAY,n=Object.values(S.day.meals||{}).filter(m=>m&&m.eaten).length,ex=S.day.extras||[];
+  DAYS[D]=Object.assign({d:D,check:{},periode:STARTS.includes(D)},DAYS[D]||{},{type:S.day.type,n,kcalExtra:sum(ex.map(x=>+x.k||0)),feier:ex.some(x=>x.f),check:S.day.check||{}})}
 const EXTRAS=[['Snack klein',150],['Snack groß',400],['Süßes',250],['Wein 0,2 l',150],['Sekt 0,1 l',80],['Feier oder Restaurant',800,true]];
 /** kcal-Balken: Skala bis zum Größeren aus Ziel und Gegessenem, das Ziel als Strich, Abweichungen orange obendrauf. */
 function kcalBar(ft,tg){const T=tg[0]||1,M=Math.max(T,ft.kc,ft.pl[0])*1.02,pc=v=>Math.max(0,Math.min(100,v/M*100));
@@ -676,7 +806,7 @@ function ringSVG(size,big){
   return `<svg class="ring ${big?'':'mini-ring'}" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="Zyklustag ${c.cd} von etwa ${L}, ${PH[c.phase].n}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${big?'var(--surface-2)':'var(--slab-2)'}" stroke-width="${sw}"/>${segs}<circle class="now" cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="${big?9:5}" ${big?'':'style="stroke:var(--slab);fill:var(--slab-ink)"'}/>${center}</svg>`;
 }
 /** Macht ein Element antippbar und führt zu einem Bereich. Knöpfe darin behalten ihre eigene Aktion. */
-function tapTo(tab,label){return ` data-act="tab" data-tab="${tab}" role="link" tabindex="0" aria-label="${esc(label)}"`}
+function tapTo(tab,label,seg){return ` data-act="tab" data-tab="${tab}"${seg?` data-seg="${seg}"`:''} role="link" tabindex="0" aria-label="${esc(label)}"`}
 const goArrow=()=>`<span class="go" aria-hidden="true">${ic('right',18)}</span>`;
 function trackPill(t){if(!t||t.delta==null)return'';const d=t.delta;
   if(Math.abs(d)<0.25)return `<span class="pill t-good">${ic('check',14,3)}Im Plan</span>`;
@@ -690,11 +820,12 @@ function weekCard(w,title,tap){
   const lines=[];
   if(w.lauf||w.yoga||w.andere){const a=[];if(w.lauf)a.push(w.lauf+' × Laufen'+(w.km?' ('+nf(w.km,w.km%1?1:0)+' km)':''));if(w.yoga)a.push(w.yoga+' × Yoga');if(w.andere)a.push(w.andere+' × anderer Sport');lines.push('Dazu '+a.join(', ')+'.')}
   if(w.delta!=null)lines.push(`Wochentief ${nf(w.low.kg)} kg, Plan ${nf(w.plan)} kg: ${Math.abs(w.delta)<0.25?'genau im Plan':w.delta<0?nf(-w.delta)+' kg vorn':nf(w.delta)+' kg hinten'}.`);
+  if(w.schlaf)lines.push(`Schlaf im Schnitt ${hmin(w.schlaf)} Stunden.`);
   if(w.wasser)lines.push(`${w.wasser} ${w.wasser===1?'Tag':'Tage'} Wasser-Phase dabei, da ist ein höherer Schnitt normal.`);
   if(w.extra)lines.push(`Abweichungen zusammen ${nf(w.extra,0)} kcal${w.feiern.length?', Feier am '+w.feiern.join(', '):''}.`);
   else if(w.feiern.length)lines.push('Feier am '+w.feiern.join(', ')+'.');
   const dS=w.schnitt!=null&&w.vorwoche!=null?w.schnitt-w.vorwoche:null;
-  return `<article class="card${tap?' tap':''}"${tap?tapTo('woche','Woche öffnen'):''}>
+  return `<article class="card${tap?' tap':''}"${tap?tapTo('training','Training öffnen'):''}>
     <div class="card-h"><span class="eyebrow">${esc(title)} · KW ${isoWeek(w.von)}</span><span class="go"><span class="sub" style="font-size:13px">${dm(w.von)} bis ${dm(w.bis)}</span>${tap?ic('right',18):''}</span></div>
     <div class="kv"><div><span>Schnitt</span><b>${w.schnitt!=null?nf(w.schnitt):'?'}</b>${dS!=null?`<em class="${dS<-0.05?'dn':dS>0.05&&!w.wasser?'up':'eq'}">${Math.abs(dS)<0.05?'±0,0':sgn(dS)}</em>`:''}</div>
       <div><span>Kraft</span><b>${w.kraft}<small> von 2</small></b></div><div><span>Essen</span><b>${w.essenTage}<small> von ${w.tage}</small></b></div></div>
@@ -705,12 +836,75 @@ const sportLabel=x=>`${SPORTS[x.art]?SPORTS[x.art].n:'Sport'}${x.min?' · '+x.mi
 /** Sport heute: Vorschlag aus der Tagesart oder das, was schon eingetragen ist. */
 function sportToday(){
   const done=SPORT.filter(x=>x.d===TODAY),t=S.day.type;
-  if(done.length)return `<article class="card tap"${tapTo('woche','Woche öffnen')}><div class="card-h"><span class="eyebrow">Sport heute</span>${goArrow()}</div>
+  if(done.length)return `<article class="card tap"${tapTo('training','Training öffnen')}><div class="card-h"><span class="eyebrow">Sport heute</span>${goArrow()}</div>
     ${done.map(x=>`<div class="sdone">${ic('check',20,2.5)}<span>${esc(sportLabel(x))}</span></div>`).join('')}</article>`;
   if(!SPORTS[t])return'';
   return `<article class="card"><div class="sport-h">${ic(SPORTS[t].ic,24)}<div><div class="mid">Heute ${esc(TYPES[t])}</div><div class="sub">${t==='kraft'?'Danach kurz eintragen, dann zählt es im Wochenrückblick.':t==='lauf'?'Mit Strecke eintragen, dann siehst du deine Kilometer pro Woche.':'Ruhig und gut für die Erholung. Danach kurz eintragen.'}</div></div></div>
     <button class="btn btn-s wide sm" data-act="sport" data-a="${t}">${ic('check',18,2.5)}Erledigt eintragen</button></article>`}
 const coach=(t,x)=>`<div class="coach c-${t}"><span>${x}</span></div>`;
+
+/* ============ Fortschrittsfotos: auf dem Handy (IndexedDB) und in Google Drive (Ordner „Lotus Fotos“) ============ */
+let FOTOS=null;
+const FDB={p:null,open(){return this.p||(this.p=new Promise((res,rej)=>{const r=indexedDB.open('lotus-fotos',1);r.onupgradeneeded=()=>r.result.createObjectStore('f',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))},
+  async tx(mode,fn){const db=await this.open();return new Promise((res,rej)=>{const t=db.transaction('f',mode),st=t.objectStore('f'),q=fn(st);t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)})},
+  all(){return this.tx('readonly',st=>st.getAll())},put(x){return this.tx('readwrite',st=>st.put(x))},del(id){return this.tx('readwrite',st=>st.delete(id))}};
+async function loadFotos(){try{const l=(await FDB.all())||[];if(FOTOS)FOTOS.forEach(f=>URL.revokeObjectURL(f.url));FOTOS=l.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.id<b.id?-1:1).map(f=>({id:f.id,d:f.d,v:f.v||'',up:f.up||null,url:URL.createObjectURL(f.b)}));
+  LS.set('foto-last',FOTOS.length?FOTOS[FOTOS.length-1].d:null)}catch(e){FOTOS=[]}}
+async function shrinkFoto(file){
+  let src;try{src=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){src=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(file)})}
+  const w=src.width,h=src.height,k=Math.min(1,1280/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(src,0,0,c.width,c.height);
+  return await new Promise(r=>c.toBlob(r,'image/jpeg',0.82))}
+const blobB64=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=()=>rej(r.error);r.readAsDataURL(b)});
+const b64Blob=async b=>(await fetch('data:image/jpeg;base64,'+b)).blob();
+/** Abgleich mit Drive: neue Fotos hochladen, Fotos von anderen Geräten holen. Läuft nach dem Start und nach jedem neuen Foto. */
+let fotoLauf=null;
+function fotoSync(){if(fotoLauf)return fotoLauf;fotoLauf=(async()=>{let neu=0,hoch=0;
+  try{const lok=(await FDB.all())||[];
+    for(const f of lok.filter(x=>!x.up)){const fid=await api('fotoHochladen',f.id,f.d,await blobB64(f.b),f.v||'');
+      // während des Hochladens ersetzt oder gelöscht: nicht wiederbeleben, in Drive wegräumen
+      if(!((await FDB.all())||[]).some(x=>x.id===f.id)){enqueue('fotoLoeschen',[f.id],'fdel-'+f.id);continue}
+      f.up=fid;await FDB.put(f);hoch++}
+    const srv=(S.state&&S.state.fotos)||[];
+    const weg=LS.get('foto-weg',[]);
+    for(const x of srv){if(weg.includes(x.id))continue;const l=lok.find(f=>f.id===x.id);
+      if(l){if(l.d!==x.d||!l.up||(x.v&&l.v!==x.v)){l.d=x.d;l.up=x.f;if(x.v)l.v=x.v;await FDB.put(l);neu++}continue}
+      if(neu>=12)break;   // große Nachzügler in Etappen, nicht alles auf einmal
+      await FDB.put({id:x.id,d:x.d,v:x.v||'',up:x.f,b:await b64Blob(await api('fotoLaden',x.id))});neu++}
+    S.fotoErr=null}
+  catch(e){S.fotoErr=String(e.message||e)}
+  finally{fotoLauf=null}
+  if(neu||hoch){await loadFotos();if(S.state&&!S.inSession)render()}
+  if(hoch&&!S.fotoErr)toast(hoch===1?'Foto in Google Drive gesichert':hoch+' Fotos in Google Drive gesichert')})();return fotoLauf}
+/** Foto vom Handy entfernen und, wenn schon in Drive, dort in den Papierkorb */
+async function fotoWeg(f){if(f.up){enqueue('fotoLoeschen',[f.id],'fdel-'+f.id);LS.set('foto-weg',LS.get('foto-weg',[]).concat([f.id]).slice(-100))}await FDB.del(f.id)}
+/** Aufnahmedatum aus den EXIF-Daten eines JPEG (DateTimeOriginal), sonst null */
+async function exifDatum(file){try{const v=new DataView(await file.slice(0,131072).arrayBuffer());if(v.getUint16(0)!==0xFFD8)return null;let o=2;
+  while(o<v.byteLength-4){const m=v.getUint16(o),len=v.getUint16(o+2);if(m===0xFFE1&&v.getUint32(o+4)===0x45786966){const t=o+10,le=v.getUint16(t)===0x4949,u16=x=>v.getUint16(x,le),u32=x=>v.getUint32(x,le);
+      const ifd=(off,tag)=>{const n=u16(t+off);for(let i=0;i<n;i++){const e=t+off+2+i*12;if(u16(e)===tag)return e}return null};
+      const str=e=>{const c=u32(e+4),a=c>4?t+u32(e+8):e+8;let r='';for(let i=0;i<c-1&&a+i<v.byteLength;i++)r+=String.fromCharCode(v.getUint8(a+i));return r};
+      const i0=u32(t+4),ex=ifd(i0,0x8769);let e=ex?ifd(u32(ex+8),0x9003):null;if(!e)e=ifd(i0,0x0132);if(!e)return null;
+      const m2=/^(\d{4}):(\d{2}):(\d{2})/.exec(str(e));return m2&&m2[1]>'2000'?m2[1]+'-'+m2[2]+'-'+m2[3]:null}
+    if((m&0xFF00)!==0xFF00)return null;o+=2+len}}catch(e){}return null}
+/** Vier Ansichten je Termin. Fotos ohne Ansicht (vor ft-17) zählen als vorne. */
+const ANS=[['vorne','Vorne'],['seite','Seite'],['hinten','Hinten'],['pose','Pose']],ANSL=Object.fromEntries(ANS);
+const vOf=f=>f&&ANSL[f.v]?f.v:'vorne';
+const fotoOf=(d,v)=>(FOTOS||[]).filter(x=>x.d===d&&vOf(x)===v).pop()||null;
+const fotoDates=v=>[...new Set((FOTOS||[]).filter(x=>!v||v==='alle'||vOf(x)===v).map(x=>x.d))].sort();
+const fotoAt=(d,v)=>{let best=null;for(const x of FOTOS||[]){if(v&&vOf(x)!==v)continue;const g=Math.abs(diffD(x.d,d));if(g<=3&&(!best||g<Math.abs(diffD(best.d,d))))best=x}return best||(v?fotoAt(d):null)};
+/** Die vier Ansichten eines Termins. edit: leere Felder nehmen auf, volle ersetzen; sonst führt ein Tipp zum Vergleich. */
+function fotoSet(d,edit){return `<div class="fset${edit?'':' big'}">${ANS.map(([v,n])=>{const p=fotoOf(d,v);
+  if(p)return `<button class="fslot" data-act="${edit?'fslot':'fotos'}" data-v="${v}" data-d="${d}" data-a="${d}" data-b="${d}" aria-label="${n} vom ${dm(d)} ${edit?'neu aufnehmen':'vergleichen'}"><img src="${p.url}" alt=""><span>${n}</span></button>`;
+  return edit?`<button class="fslot leer" data-act="fslot" data-v="${v}" data-d="${d}" aria-label="${n} aufnehmen">${ic('plus',20)}<span>${n}</span></button>`:`<div class="fslot leer"><span>${n}</span><small>fehlt</small></div>`}).join('')}</div>`}
+/** Fotos auf der Gewichtsseite: Termine mit Bild von vorn und Zyklustag, Vergleich, Hinweis auf die vergleichbaren Zyklustage */
+function fotoCard(){
+  const ds=fotoDates().slice().reverse(),off=(FOTOS||[]).filter(x=>!x.up).length,c=CYC;
+  const gut=c&&c.cd>=5&&c.cd<=10,heute=fotoDates().includes(TODAY);
+  return `<div class="sec-t"><h3>Fotos</h3><small>${ds.length?ds.length+(ds.length===1?' Termin':' Termine'):'vorne, Seite, hinten, Pose'}</small></div><article class="card">
+    ${ds.length?ds.slice(0,4).map(d=>{const p=fotoAt(d,'vorne'),z=cdAt(d);return `<button class="ftermin" data-act="fotoset" data-d="${d}" aria-label="Fotos vom ${dm(d)} öffnen">${p?`<img src="${p.url}" alt="">`:`<span class="ph0">${ic('camera',20)}</span>`}<span><b>${fmtD(d)}</b><small>${ANS.filter(([k])=>fotoOf(d,k)).length} von 4 Ansichten${z?' · Zyklustag '+z:''}</small></span>${ic('right',16)}</button>`}).join('')
+      :`<p class="sub" style="margin:0">Alle zwei bis vier Wochen vier Fotos: vorne, Seite, hinten und eine Pose. Nach ein paar Monaten siehst du, was die Waage nicht zeigt.</p>`}
+    <div class="two"><button class="btn btn-p" data-act="fotoset" data-d="${TODAY}">${heute?'Heutige Fotos':'Fotos machen'}</button>${fotoDates().length>=2?`<button class="btn btn-s" data-act="fotos" data-v="alle">Vergleichen</button>`:`<button class="btn btn-s" data-act="fotogal">Aus Galerie</button>`}</div>
+    ${c?`<p class="sub" style="margin:0;font-size:13px">${gut?'Heute ist Zyklustag '+c.cd+', ein guter Tag für Fotos: Der Bauch ist jetzt am flachsten.':'Am vergleichbarsten sind Fotos an Zyklustag 5 bis 10. Vor und während der Periode hält der Körper mehr Wasser, dann wirkt der Bauch größer.'}</p>`:''}
+    <p class="sub" style="margin:0;font-size:13px">${S.fotoErr?`Drive meldet: ${esc(S.fotoErr)}. ${off?off+' Fotos liegen bis dahin nur auf diesem Handy.':''}`:off?`${off} ${off===1?'Foto wartet':'Fotos warten'} aufs Hochladen nach Google Drive.`:'Die Fotos liegen in deinem Google Drive im Ordner „Lotus Fotos“ und auf diesem Handy.'}</p></article>`}
 
 /* ============ Screens ============ */
 function vHeute(){
@@ -735,11 +929,11 @@ function vHeute(){
     phaseCard=`<article class="card tap"${tapTo('gewicht','Gewicht öffnen')}><div class="card-h"><span class="eyebrow">${diffD(TODAY,ph.e)===0?'Heute':'In '+diffD(TODAY,ph.e)+' Tagen'}</span>${goArrow()}</div><div class="mid">${esc(ph.n)} endet am ${dm(ph.e)}</div><p class="sub" style="margin:0">Danach braucht es ein neues Ziel. Die nächste Phase wird in Code.gs ein.</p></article>`;
   }
   const typ=S.day.type;
-  const slab=c?`<article class="slab tap"${tapTo('zyklus','Zyklus öffnen')}>
+  const slab=c?`<article class="slab tap"${tapTo('wohl','Zyklus öffnen')}>
       <div class="cyc-head">${ringSVG(76,false)}<div><div class="eyebrow">Zyklustag ${c.cd}${c.overdue?'':' von etwa '+c.avgLen}</div><h2 class="slab-title" style="font-size:34px">${c.overdue?'Periode erwartet':esc(info.n)}</h2></div>${goArrow()}</div>
       <p class="slab-txt">${c.water&&c.cd>3?'<b>Wasser-Phase.</b> ':''}${esc(info.w)}</p>
       <div class="daytypes" role="group" aria-label="Was steht heute an?">${Object.keys(TYPES).map(k=>`<button class="${typ===k?'on':''}" data-act="day" data-d="${k}" aria-pressed="${typ===k}">${TYPES[k]}<small>${TYPE_SUB[k]}</small></button>`).join('')}</div>
-      ${c.cd>=c.avgLen-4||c.overdue?`<button class="btn btn-slab" data-act="per">${ic('drop',20)}Periode hat heute begonnen</button>`:`<button class="btn btn-ghost" data-act="tab" data-tab="zyklus">Zyklus ansehen ${ic('right',18)}</button>`}
+      ${c.cd>=c.avgLen-4||c.overdue?`<button class="btn btn-slab" data-act="per">${ic('drop',20)}Periode hat heute begonnen</button>`:`<button class="btn btn-ghost" data-act="tab" data-tab="wohl">Zyklus ansehen ${ic('right',18)}</button>`}
     </article>`
     :`<article class="slab tap" data-act="perpick" role="button" tabindex="0" aria-label="Periodenbeginn eintragen">
       <div class="eyebrow">Zyklus</div><h2 class="slab-title" style="font-size:34px">Wann hat deine letzte Periode begonnen?</h2>
@@ -756,7 +950,9 @@ function vHeute(){
     <div class="hdr-row"><h1 class="h1">Hallo${S.state.name?' '+esc(S.state.name):''}</h1>${ph?`<button class="chip" data-act="tab" data-tab="gewicht" aria-label="${esc(ph.n)}, Woche ${wk}: Gewicht öffnen"><i></i>${esc(ph.n)} · Woche ${wk}${wkTot?' von '+wkTot:''}</button>`:''}</div>
   </header>
   <div class="stack gut">
+    ${frauHinweise().filter(h=>h.k==='reds').map(h=>coach(h.t,`<b>${esc(h.b)}</b>${esc(h.x)}`)).join('')}
     ${slab}
+    ${(g=>g&&g.schlaf&&g.d>=addD(TODAY,-1)?`<article class="card tap"${tapTo('wohl','Schlaf und Erholung öffnen','erholung')}><div class="card-h"><span class="eyebrow">Letzte Nacht · Uhr</span>${goArrow()}</div><div class="wrow"><div><div class="big">${hmin(g.schlaf)}<small>Stunden</small></div><div class="sub">${g.von&&g.bis?g.von+' bis '+g.bis:''}${ruhe(g)?' · '+esc(nachtText(g)):''}</div></div>${ic('moon',28)}</div></article>`:'')(GH().filter(x=>x.schlaf).pop())}
     <article class="card tap"${tapTo('gewicht','Gewicht öffnen')}>
       <div class="card-h"><span class="eyebrow">Gewicht</span><span class="go"><button class="link" data-act="weigh">${w&&w.v!=null?'Ändern':'Eintragen'}</button>${ic('right',18)}</span></div>
       <div class="wrow">
@@ -786,7 +982,7 @@ function vHeute(){
     </article>`:''}
     ${massDue?`<article class="card tap" data-act="mass" role="button" tabindex="0" aria-label="Taille und Hüfte messen"><div class="card-h"><span class="eyebrow">Maßband</span><span class="go"><button class="link" data-act="mass">Messen</button>${ic('right',18)}</span></div>
       <p class="sub" style="margin:0">${lastMass?`Letzte Messung am ${dm(lastMass[0])}: Taille ${lastMass[1]?nf(lastMass[1]):'?'} cm, Hüfte ${lastMass[2]?nf(lastMass[2]):'?'} cm.`:'Einmal pro Woche Taille und Hüfte messen.'} Am besten an Zyklustag 5 bis 10, dann sind die Werte vergleichbar.</p></article>`:''}
-    ${c&&c.peri?`<article class="card tap"${tapTo('zyklus','Zyklus öffnen')}>${coach('warn',`${ic('info',18)}${esc(c.peri.t)} Das kann hormonell sein, zum Beispiel der Anfang der Wechseljahre. Sprich das bei deiner Frauenärztin an.`)}</article>`:''}
+    ${c&&c.peri?`<article class="card tap"${tapTo('wohl','Zyklus öffnen')}>${coach('warn',`${ic('info',18)}${esc(c.peri.t)} Das kann hormonell sein, zum Beispiel der Anfang der Wechseljahre. Sprich das bei deiner Frauenärztin an.`)}</article>`:''}
     ${[1,2].includes(dO(TODAY).getUTCDay())?weekCard(weekData(addD(monday(TODAY),-7)),'Letzte Woche',true):''}
     ${phaseCard}
     <div style="display:flex;justify-content:center"><span class="chip" id="syncchip"><i></i>Alles im Sheet</span></div>
@@ -855,6 +1051,7 @@ function vGewicht(){
     ${corr}
     ${cyc}
     ${body}
+    ${fotoCard()}
     <div class="sec-t"><h3>Maße</h3><small>Taille und Hüfte</small></div>
     <article class="card">
       ${mass.length?`<div class="rows">${mass.slice(0,6).map((x,i)=>{const p=mass[i+1];const dt_=p&&x[1]&&p[1]?x[1]-p[1]:null;return `<div class="row"><div><div class="row-t">${wd(x[0])}, ${dm(x[0])}</div><div class="row-s">Hüfte ${x[2]?nf(x[2])+' cm':'?'}${x[3]?' · '+esc(x[3]):''}</div></div><div class="row-v">${x[1]?nf(x[1]):'?'}<small>cm Taille${dt_!=null?' · '+sgn(dt_):''}</small></div></div>`}).join('')}</div>`
@@ -886,9 +1083,11 @@ function vEssen(){
   if(lutealPlus())hints.push(coach('accent',`<b>Zweite Zyklushälfte</b>Bis 150 kcal mehr sind heute okay, am besten Eiweiß oder komplexe Kohlenhydrate, zum Beispiel 150 g Skyr oder 40 g Haferflocken.`));
   if(CYC&&CYC.phase==='men')hints.push(coach('neutral',`<b>Periode</b>${esc(PH.men.f)}`));
   if(S.day.type==='lauf')hints.push(coach('neutral',`<b>Lauftag</b>Mahlzeit 6 kommt dazu, am besten 1 bis 2 Stunden vor dem Lauf. Danach reichlich trinken.`));
+  const gestern=S.day.date&&S.day.date!==TODAY;
   return `
-  <header class="hdr gut"><div class="eyebrow">${esc(ph.n)} · Plan aus „${esc(plan.tab)}“</div><h1 class="h1">Essen</h1></header>
+  <header class="hdr gut"><div class="eyebrow">${esc(ph.n)} · Plan aus „${esc(plan.tab)}“</div><h1 class="h1">Essen${gestern?' gestern':''}</h1></header>
   <div class="stack gut">
+    <div class="seg" role="tablist" aria-label="Tag">${[[TODAY,'Heute'],[addD(TODAY,-1),'Gestern nachtragen']].map(([d,l])=>`<button role="tab" aria-selected="${(S.day.date||TODAY)===d}" class="${(S.day.date||TODAY)===d?'on':''}" data-act="esstag" data-d="${d}">${l}</button>`).join('')}</div>
     <div class="seg" role="tablist" aria-label="Tagesart">${Object.keys(TYPES).map(k=>`<button role="tab" aria-selected="${S.day.type===k}" class="${S.day.type===k?'on':''}" data-act="day" data-d="${k}">${TYPES[k]}</button>`).join('')}</div>
     <article class="card">
       <div class="wrow" style="align-items:baseline"><div><div class="eyebrow">Gegessen</div><div class="big">${nf(ft.kc,0)}<small>kcal</small></div></div><div class="sub" style="text-align:right">Ziel ${nf(tg[0],0)}${lutealPlus()?' (+150)':''}<br>Plan ${nf(ft.pl[0],0)}</div></div>
@@ -909,7 +1108,7 @@ function vEssen(){
         <div class="meal-h"><div><h4>${esc(m.name)}${m.options.every(o=>o.day==='l')?' · vor dem Lauf':''}</h4><div class="sub">${nf(c.o.k,0)} kcal · ${nf(c.o.p,0)} g Eiweiß</div></div>
         <button class="eat" data-act="eat" data-m="${mi}" aria-pressed="${c.eaten}" aria-label="${esc(m.name)} als gegessen markieren">${ic('check',22,2.5)}</button></div>
         ${c.opts.length>1?`<div class="alts">${c.opts.map((o,k)=>`<button class="${k===c.i?'on':''}" data-act="alt" data-m="${mi}" data-k="${k}">${esc(/lachs/i.test(o.label)?'Lachs':optName(o))}</button>`).join('')}</div>`:''}
-        <div class="items">${c.o.items.map(([a,b])=>`<div><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join('')}</div>
+        <div class="items">${c.base.items.map(([a,b])=>{const off=c.skip.includes(a);return `<button class="it${off?' off':''}" data-act="skip" data-m="${mi}" data-n="${esc(a)}" aria-pressed="${off}" aria-label="${esc(a)} ${off?'wieder mitzählen':'weglassen'}"><span>${esc(a)}</span><span>${off?'weggelassen':esc(b)}</span></button>`}).join('')}</div>
         <div class="mm"><span>EW <b>${nf(c.o.p,1)}</b></span><span>KH <b>${nf(c.o.c,1)}</b></span><span>F <b>${nf(c.o.f,1)}</b></span>${/2x|2×/i.test(c.o.label)?'<span>2× pro Woche</span>':''}</div>
       </article>`}).join('')}
     ${groups.length?`<div class="sec-t"><h3>Supplements</h3><small>${supDone} von ${supTot}</small></div>
@@ -923,39 +1122,62 @@ function vEssen(){
   </div>`;
 }
 
-function vWoche(){
-  const mon=monday(TODAY),cur=weekData(mon),last=weekData(addD(mon,-7));
-  const list=SPORT.slice().reverse().slice(0,12);
-  const w4=[0,1,2,3].map(i=>weekData(addD(mon,-7*i)));
+/** Läufe: Sport-Einträge mit Strecke, dazu die Runden der Uhr, wenn sie zum Lauf passen */
+function laeufe(){const u=(S.state.uhr||[]);return SPORT.filter(x=>x.art==='lauf'&&x.km>0&&x.min>0).map(x=>{const w=u.find(y=>(x.id==='uhr-'+y.id)||(x.start&&y.s&&Math.abs(x.start-y.s)<15*60e3));
+  return Object.assign({},x,{runden:w?w.runden:[],kad:w?w.kad:null,uhr:w||null})})}
+const paceOf=x=>x.min*60/x.km;
+function sportZeile(x){const lauf=x.art==='lauf'&&x.km>0&&x.min>0;
+  return `<button class="lrow" data-act="spinfo" data-id="${esc(x.id)}" aria-label="${esc(sportLabel(x))} am ${dm(x.d)} öffnen"><span class="li">${ic(SPORTS[x.art]?SPORTS[x.art].ic:'bolt',20)}</span>
+    <span class="lt"><b>${esc(SPORTS[x.art]?SPORTS[x.art].n:'Sport')}${x.src==='uhr'||/^uhr-/.test(x.id)?' · Uhr':''}</b><small>${fmtD(x.d)}${x.hf?' · Puls '+x.hf:''}${x.note&&!/^von der Uhr/.test(x.note)?' · '+esc(x.note):''}</small></span>
+    <span class="lv">${lauf?nf(x.km,x.km%1?1:0)+' km':x.min?x.min+' min':''}</span></button>`}
+function laufCard(){const l=laeufe();if(!l.length)return'';
+  const mon=monday(TODAY),wk=[...Array(12)].map((_,i)=>addD(mon,-7*(11-i))),km=wk.map(m=>sum(l.filter(x=>x.d>=m&&x.d<=addD(m,6)).map(x=>x.km))),mx=Math.max(...km,1),L=l[l.length-1];
+  const ef=l.filter(x=>x.hf).map(x=>x.km*1000/(x.min*x.hf));let efText='';
+  if(ef.length>=4){const h=Math.floor(ef.length/2),a=avg(ef.slice(0,h)),b=avg(ef.slice(h)),ch=(b-a)/a*100;efText=ch>=2?`Bei gleichem Puls bist du ${nf(ch,0)} % schneller als in den älteren Läufen.`:ch<=-2?`Bei gleichem Puls bist du ${nf(-ch,0)} % langsamer als früher. Wärme, die zweite Zyklushälfte oder Müdigkeit können dahinterstecken.`:'Bei gleichem Puls läufst du so schnell wie früher.'}
+  return `<div class="sec-t"><h3>Laufen</h3><small>${l.length} ${l.length===1?'Lauf':'Läufe'}</small></div><article class="card">
+    <div class="kv"><div><span>Diese Woche</span><b>${nf(km[11],km[11]%1?1:0)}<small> km</small></b></div><div><span>Schnitt davor</span><b>${nf(avg(km.slice(7,11)),1)}<small> km</small></b></div><div><span>Pace zuletzt</span><b>${fmtT(paceOf(L))}</b></div></div>
+    <div class="sub" style="font-size:13px">Kilometer pro Woche, letzte 12 Wochen</div>
+    <div class="bars" role="img" aria-label="Kilometer pro Woche: ${km.map(v=>nf(v,1)).join(', ')}">${km.map(v=>`<i class="${v?'':'leer'}" style="height:${v?Math.max(6,v/mx*100):4}%"></i>`).join('')}</div>
+    <div class="barsx" aria-hidden="true">${wk.map((m,i)=>`<span>${i%4===3?dm(m):''}</span>`).join('')}</div>
+    ${efText?`<p class="sub" style="margin:0">${esc(efText)}</p>`:''}
+    <div>${l.slice(-4).reverse().map(sportZeile).join('')}</div></article>`}
+function vTraining(){
+  const mon=monday(TODAY),cur=weekData(mon),last=weekData(addD(mon,-7)),c=CYC,info=phInfo();
+  const list=SPORT.slice().reverse().slice(0,12),w4=[0,1,2,3].map(i=>weekData(addD(mon,-7*i)));
+  const lauf={men:'Locker laufen tut vielen in der Periode gut. Bei starker Blutung oder Krämpfen ist Yoga die bessere Wahl.',fol:'Gute Tage für schnellere Läufe oder Intervalle, die Erholung geht jetzt am schnellsten.',
+    ovu:'Die Kraft ist oft am höchsten. Gründlich aufwärmen, die Bänder sind um den Eisprung etwas lockerer.',lut:'Der Puls liegt beim Laufen jetzt 2 bis 5 Schläge höher und Wärme fällt schwerer. Ruhigeres Tempo ist völlig okay, viel trinken.'};
   return `
   <header class="hdr gut"><div class="eyebrow">KW ${isoWeek(TODAY)}</div>
-    <div class="hdr-row"><h1 class="h1">Woche</h1><button class="btn btn-p sm" data-act="sport">${ic('plus',18)}Sport</button></div></header>
+    <div class="hdr-row"><h1 class="h1">Training</h1><button class="btn btn-p sm" data-act="sport">${ic('plus',18)}Sport</button></div></header>
   <div class="stack gut">
+    ${c?`<article class="card tap"${tapTo('wohl','Zyklus öffnen')}><div class="card-h"><span class="eyebrow">Training im Zyklus · Tag ${c.cd}</span><span class="go">${ic('right',18)}</span></div>
+      <div class="mid">${esc(c.overdue?'Periode erwartet':info.n)}</div><p class="sub" style="margin:0">${esc(info.t)} ${esc(lauf[c.phase])}</p></article>`:''}
     ${weekCard(cur,'Diese Woche')}
-    ${weekCard(last,'Letzte Woche')}
     <div class="sec-t"><h3>Sport</h3><small>letzte vier Wochen</small></div>
     <article class="card">
       <div class="kv"><div><span>Kraft</span><b>${sum(w4.map(x=>x.kraft))}<small> von 8</small></b></div><div><span>Laufen</span><b>${(k=>nf(k,k%1?1:0))(sum(w4.map(x=>x.km)))}<small> km</small></b></div><div><span>Yoga</span><b>${sum(w4.map(x=>x.yoga))}</b></div></div>
-      ${list.length?`<div class="xl">${list.map(x=>`<div class="xi sp">${ic(SPORTS[x.art]?SPORTS[x.art].ic:'bolt',18)}<span>${esc(SPORTS[x.art]?SPORTS[x.art].n:'Sport')}<small>${wd(x.d)}, ${dm(x.d)}${x.note?' · '+esc(x.note):''}</small></span><b>${x.km?nf(x.km,x.km%1?1:0)+' km':x.min?x.min+' min':''}</b><button class="iconbtn" data-act="spdel" data-id="${esc(x.id)}" aria-label="${esc(sportLabel(x))} am ${dm(x.d)} löschen">${ic('x',18)}</button></div>`).join('')}</div>`
-        :'<p class="sub" style="margin:0">Noch nichts eingetragen. Nach dem Training kurz auf „Sport“ tippen, dann zählt es hier und im Wochenrückblick.</p>'}
+      ${list.length?`<div>${list.map(sportZeile).join('')}</div>`:'<p class="sub" style="margin:0">Noch nichts eingetragen. Trainings von der Uhr kommen von selbst, alles andere nach dem Training kurz über „Sport“.</p>'}
     </article>
-    <p class="foot">${ic('sync',16)}Landet in deinem Sheet im Tab „App_Sport“.</p>
+    ${laufCard()}
+    ${weekCard(last,'Letzte Woche')}
+    <p class="foot">${ic('sync',16)}Landet in deinem Sheet im Tab „App_Sport“, Trainings der Uhr auch in „App_Uhr“.</p>
   </div>`;
 }
 
 function vZyklus(){
   const c=CYC;
-  if(!c)return `<header class="hdr gut"><div class="eyebrow">Hormone, Gewicht, Essen</div><h1 class="h1">Zyklus</h1></header>
+  if(!c)return `${wohlKopf()}
   <div class="stack gut">
     <article class="card"><div class="mid">Wann hat deine letzte Periode begonnen?</div>
       <p class="sub" style="margin:0">Ein Datum reicht. Danach tippst du einfach am ersten Tag jeder Periode auf „Periode hat begonnen“. Die App lernt daraus deine Zykluslänge und dein Muster beim Gewicht.</p>
       <button class="btn btn-p wide" data-act="perpick">${ic('cal',20)}Beginn eintragen</button></article>
+    ${heuteKoerper()}
     ${vZyklusWissen()}
   </div>`;
   const info=PH[c.phase],hist=[...c.lens].reverse().slice(0,8),maxL=Math.max(35,...hist.map(x=>x.l));
   const rise=d=>{const r=c.rises.find(x=>x.b===d);return r?r.r:null};
   return `
-  <header class="hdr gut"><div class="eyebrow">Hormone, Gewicht, Essen</div><h1 class="h1">Zyklus</h1></header>
+  ${wohlKopf()}
   <div class="stack gut">
     <article class="card ringcard">
       ${ringSVG(232,true)}
@@ -973,6 +1195,10 @@ function vZyklus(){
       <div class="tip3">${ic('food',20)}<span><b>Essen</b>${esc(info.f)}</span></div>
       <div class="tip3">${ic('bolt',20)}<span><b>Training</b>${esc(info.t)}</span></div>
     </article>
+    ${frauHinweise().map(h=>`<article class="card">${coach(h.t,`<b>${esc(h.b)}</b>${esc(h.x)}`)}</article>`).join('')}
+    ${heuteKoerper()}
+    ${tempCard()}
+    ${(m=>m.length?`<div class="sec-t"><h3>Deine Beschwerden</h3><small>letzte vier Monate</small></div><article class="card" style="gap:0">${m.map(x=>`<div class="row"><div><div class="row-t">${esc(x.n)}</div><div class="row-s">${esc(x.wann)}</div></div><div class="row-v">${x.x}×<small> in ${x.cyc} ${x.cyc===1?'Zyklus':'Zyklen'}</small></div></div>`).join('')}</article>`:'')(symMuster())}
     ${c.peri?`<article class="card">${coach('warn',`<b>Auffällig</b>${esc(c.peri.t)} Mit Ende 30 kann das der Anfang der Wechseljahre sein, muss es aber nicht. Sprich es bei deiner Frauenärztin an. Sinnvolle Blutwerte für den Termin: Ferritin, TSH (Schilddrüse) und Vitamin D.`)}</article>`:''}
     ${c.pattern!=null?`<article class="card">${coach('accent',`<b>Dein Muster</b>Vor der Periode wiegst du typischerweise etwa ${nf(c.pattern)} kg mehr als an Tag 5 bis 10. Die App rechnet damit und bewertet diese Tage nicht.`)}</article>`:''}
     ${hist.length?`<div class="sec-t"><h3>Letzte Zyklen</h3><small>Länge und Wasser vor der Periode</small></div>
@@ -982,16 +1208,69 @@ function vZyklus(){
     ${vZyklusWissen()}
   </div>`;
 }
+function wohlKopf(){return `<header class="hdr gut whead"><div class="eyebrow">Zyklus, Schlaf und Erholung</div><h1 class="h1">Wohlbefinden</h1>
+  <div class="seg" role="tablist" aria-label="Bereich">${[['zyklus','Zyklus'],['erholung','Schlaf und Erholung']].map(([k,l])=>`<button role="tab" aria-selected="${S.wseg===k}" class="${S.wseg===k?'on':''}" data-act="wseg" data-s="${k}">${l}</button>`).join('')}</div></header>`}
+function vWohl(){return S.wseg==='erholung'?vErholung():vZyklus()}
+/** Lotus-Kurz-Check als Erholung: Schnitt der beantworteten Fragen (0 ungünstig, 2 gut), ab drei Antworten */
+function checkStufe(c){const v=CHECK.map(([k])=>c&&c[k]).filter(x=>x!=null);if(v.length<3)return null;const a=avg(v);return a>=1.5?'gut':a>=0.8?'mittel':'schwach'}
+function vErholung(){
+  const g=GH(),n=g.filter(x=>x.schlaf),last=n[n.length-1],s7=n.filter(x=>x.d>addD(TODAY,-7)),s28=n.filter(x=>x.d>addD(TODAY,-28));
+  const np=g.filter(x=>ruhe(x)).slice(-28),hv=g.filter(x=>x.hrv).slice(-28),st=g.filter(x=>x.schritte&&x.d<TODAY).slice(-28),st14=st.slice(-14),smx=Math.max(...st14.map(x=>x.schritte),1);
+  const chk=[...Array(14)].map((_,i)=>addD(TODAY,i-13)).map(d=>({d,l:checkStufe(d===TODAY?S.day.check:(DAYS[d]||{}).check)}));
+  const pn=phasenWerte(ruhe),ph=phasenWerte(x=>x.hrv),h=S.state.hc||{};
+  if(!g.length)return `${wohlKopf()}<div class="stack gut"><article class="card"><p class="sub" style="margin:0">Hier stehen Schlaf, Nachtpuls und Schritte von deiner Garmin-Uhr, sobald Health Connect Daten schickt. Eingerichtet wird das in den Einstellungen.</p><button class="btn btn-s wide sm" data-act="settings">${ic('gear',18)}Einstellungen</button></article>
+    <article class="card"><div class="eyebrow">Erholung aus dem Kurz-Check</div><div class="ckdots" role="img" aria-label="Erholung der letzten 14 Tage">${chk.map(c=>`<span class="${c.l||''}" title="${dm(c.d)}"></span>`).join('')}</div></article></div>`;
+  const sl=n.slice(-7).reverse(),mx=Math.max(540,...sl.map(x=>x.schlaf));
+  return `${wohlKopf()}
+  <div class="stack gut">
+    ${last?`<article class="card"><div class="eyebrow">Letzte Nacht · ${fmtD(last.d)}${cycAt(last.d)?' · Zyklustag '+cycAt(last.d).cd:''}</div>
+      <div class="wrow" style="align-items:baseline"><div class="big">${hmin(last.schlaf)}<small>Stunden</small></div><div class="sub" style="text-align:right">${last.von&&last.bis?last.von+' bis '+last.bis:''}</div></div>
+      ${last.tief!=null?`<div class="sub">Tiefschlaf ${hmin(last.tief)} · REM ${hmin(last.rem||0)}${last.wach?' · wach '+hmin(last.wach):''}</div>`:''}
+      ${ruhe(last)?`<div class="sub">${esc(nachtText(last))}</div>`:''}</article>`:''}
+    <div class="kv"><div><span>Schlaf, 7 Nächte</span><b>${s7.length?hmin(avg(s7.map(x=>x.schlaf))):'?'}</b></div><div><span>4 Wochen</span><b>${s28.length?hmin(avg(s28.map(x=>x.schlaf))):'?'}</b></div><div><span>Tiefschlaf</span><b>${s7.some(x=>x.tief!=null)?hmin(avg(s7.filter(x=>x.tief!=null).map(x=>x.tief))):'?'}</b></div></div>
+    ${sl.length?`<div class="sec-t"><h3>Schlaf</h3><small>Farbpunkt: Zyklusphase</small></div><article class="card" style="gap:6px">
+      ${sl.map(x=>{const z=cycAt(x.d),rest=x.tief!=null?Math.max(0,x.schlaf-(x.tief||0)-(x.rem||0)):x.schlaf,seg=(v,c)=>v>0?`<i class="${c}" style="width:${v/mx*100}%"></i>`:'';
+        return `<div class="slrow"><i class="pdot ${z?z.ph:''}" aria-hidden="true"></i><span>${dm(x.d)}</span><span class="slbar" role="img" aria-label="${hmin(x.schlaf)} Stunden Schlaf">${seg(x.tief,'t')}${seg(x.rem,'r')}${seg(rest,'l')}</span><b>${hmin(x.schlaf)}</b><small>${ruhe(x)?ruhe(x)+' bpm':''}</small></div>`}).join('')}
+      <div class="legend3"><span><i style="background:var(--c-lut)"></i>Tief</span><span><i style="background:var(--accent)"></i>REM</span><span><i style="background:var(--slab-accent);opacity:.55"></i>leicht</span><span><i style="background:var(--c-men)"></i>Periode</span><span><i style="background:var(--c-fol)"></i>Follikel</span><span><i style="background:var(--c-lut)"></i>Luteal</span></div>
+      ${CYC&&CYC.phase==='lut'&&CYC.toNext<=7?`<p class="sub" style="margin:0;font-size:13px">In den Tagen vor der Periode schlafen viele Frauen unruhiger. Kühles Schlafzimmer und früher ins Bett helfen.</p>`:''}</article>`:''}
+    ${np.length>=3?`<div class="sec-t"><h3>Nachtpuls</h3><small>niedrigster Puls im Schlaf</small></div><article class="card">
+      <div class="wrow"><div><div class="big">${ruhe(np[np.length-1])}<small>bpm</small></div><div class="sub">${esc(nachtText(np[np.length-1]).replace(/^Nachtpuls \d+,?\s*/,'')||'zuletzt')}</div></div>${sparkSVG(np.map(ruhe),150,44)}</div>
+      <p class="sub" style="margin:0;font-size:13px">${pn?`In der zweiten Zyklushälfte liegt dein Nachtpuls im Schnitt ${nf(pn.lut-pn.fol,1)} Schläge ${pn.lut>=pn.fol?'höher':'niedriger'} als in der ersten. Das kommt vom Progesteron. Die App vergleicht deshalb immer mit der gleichen Phase.`:'Nach dem Eisprung steigt der Nachtpuls bei vielen Frauen um 2 bis 4 Schläge. Ab zwei Zyklen mit Daten vergleicht die App mit der gleichen Phase.'}</p></article>`:''}
+    ${hv.length>=3?`<div class="sec-t"><h3>HRV</h3><small>Herzfrequenzvariabilität</small></div><article class="card">
+      <div class="wrow"><div><div class="big">${Math.round(hv[hv.length-1].hrv)}<small>ms</small></div><div class="sub">Schnitt ${Math.round(avg(hv.map(x=>x.hrv)))} ms</div></div>${sparkSVG(hv.map(x=>x.hrv),150,44)}</div>
+      <p class="sub" style="margin:0;font-size:13px">Höher heißt erholter. ${ph?`In der zweiten Zyklushälfte liegt sie bei dir im Schnitt ${nf(Math.abs(ph.fol-ph.lut),0)} ms ${ph.lut<=ph.fol?'niedriger':'höher'}.`:'Vor der Periode ist sie bei vielen Frauen etwas niedriger, das ist normal.'}</p></article>`:''}
+    ${st.length?`<div class="sec-t"><h3>Schritte</h3><small>letzte 14 Tage</small></div><article class="card">
+      <div class="kv"><div><span>Schnitt 7 Tage</span><b>${nf(avg(st.slice(-7).map(x=>x.schritte)),0)}</b></div><div><span>${st.length} Tage</span><b>${nf(avg(st.map(x=>x.schritte)),0)}</b></div><div><span>Gestern</span><b>${nf(st[st.length-1].schritte,0)}</b></div></div>
+      <div class="bars" role="img" aria-label="Schritte pro Tag">${st14.map(x=>`<i style="height:${Math.max(4,x.schritte/smx*100)}%"></i>`).join('')}</div>
+      <div class="barsx" aria-hidden="true">${st14.map((x,i)=>`<span>${i%3===0||i===st14.length-1?dm(x.d):''}</span>`).join('')}</div></article>`:''}
+    <div class="sec-t"><h3>Kurz-Check</h3><small>letzte 14 Tage</small></div>
+    <article class="card"><div class="ckdots" role="img" aria-label="Kurz-Check der letzten 14 Tage">${chk.map(c=>`<span class="${c.l||''}" title="${dm(c.d)}"></span>`).join('')}</div>
+      <div class="legend3"><span><i style="background:var(--good)"></i>gut</span><span><i style="background:var(--c-ovu)"></i>mittel</span><span><i style="background:var(--bad)"></i>schwach</span><span><i style="background:var(--surface-2)"></i>kein Check</span></div>
+      <p class="sub" style="margin:0;font-size:13px">Aus Schlaf, Energie, Stress, Heißhunger und Blähbauch auf „Heute“.</p></article>
+    ${h.err?coach('warn',`<b>Die Uhr meldet einen Fehler</b>${esc(h.err)}`):''}
+  </div>`;
+}
 function vZyklusWissen(){
   return `<div class="sec-t"><h3>Gut zu wissen</h3><small>ab Ende 30</small></div>
     <article class="card tips">
       <div class="tip3">${ic('info',20)}<span><b>Wasser ist kein Fett</b>Im Zyklus schwankt das Gewicht um 0,5 bis 2 kg. Entscheidend ist der Trend über Wochen und der Vergleich gleicher Zyklustage.</span></div>
       <div class="tip3">${ic('bolt',20)}<span><b>Kraft schützt</b>Muskeln und Knochendichte werden ab 40 wichtiger. Zweimal Kraft pro Woche ist genau richtig.</span></div>
       <div class="tip3">${ic('food',20)}<span><b>Eiweiß und Fett</b>Rund 140 g Eiweiß halten die Muskeln, genug Fett (etwa 70 g) unterstützt die Hormone.</span></div>
+      <div class="tip3">${ic('dumbbell',20)}<span><b>Knochen</b>Krafttraining, Laufen, genug Calcium (Milchprodukte, Mineralwasser mit viel Calcium) und Vitamin D halten die Knochen stark. Ab 40 baut der Körper sonst langsam ab.</span></div>
+      <div class="tip3">${ic('heart',20)}<span><b>Beckenboden</b>Nach Geburten und beim Laufen wichtig. Verlierst du beim Laufen, Springen oder Husten Urin, ist eine Physiotherapie für den Beckenboden sinnvoll. Das ist häufig und gut behandelbar.</span></div>
       <div class="tip3">${ic('drop',20)}<span><b>Blutwerte</b>Einmal im Jahr Ferritin, TSH und Vitamin D prüfen lassen. Eisen nur nehmen, wenn Ferritin niedrig ist.</span></div>
       <p class="sub" style="margin:0;font-size:12px">Die App erklärt und erinnert, sie ersetzt keine ärztliche Beratung.</p>
     </article>`;
 }
+
+/** Uhr: Garmin Connect schreibt nach Health Connect, HC Webhook schickt es an dein Script */
+function hcCard(sh){const h=S.state.hc||{},hl=h.last?new Date(h.last):null;
+  return `<article class="card"><div class="eyebrow">Uhr · Garmin über Health Connect</div>
+    <p class="sub" style="margin:0">${h.err?`<span style="color:var(--warn)">Letzte Lieferung fehlgeschlagen: ${esc(h.err)}</span>`:hl?`Daten kommen an, zuletzt am ${hl.toLocaleDateString('de-DE')} um ${hl.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}. ${GH().length} Tage mit Schlaf und Puls im Sheet.`:'Noch keine Daten angekommen. Schlaf, Puls und Schritte landen in „App_Gesundheit“, Trainings in „App_Sport“ und „App_Uhr“.'}</p>
+    ${sh.hcUrl?`<div class="hcurl">${esc(sh.hcUrl)}</div>
+      <button class="btn btn-p wide sm" data-act="hccopy">${ic('check',18)}Adresse kopieren</button>
+      <p class="sub" style="margin:0;font-size:13px">In HC Webhook einen Webhook anlegen und die Adresse einfügen. Datenarten: Schlaf, Herzfrequenz, Ruheherzfrequenz, Herzfrequenzvariabilität, Schritte, Training, Distanz, Hauttemperatur, Menstruation. Alle 30 Minuten senden reicht. Die Adresse enthält deinen Schlüssel, gib sie nicht weiter.</p>`
+      :`<button class="btn btn-s wide sm" data-act="hcurl">${ic('sync',18)}${h.on?'Adresse nochmal anzeigen':'Adresse für HC Webhook erzeugen'}</button>`}</article>`}
 
 /* ============ Sheets ============ */
 function vSheet(){
@@ -1006,7 +1285,8 @@ function vSheet(){
     <div class="eyebrow">Was könnte den Wert beeinflussen?</div>
     <div class="chips">${['Salzig gegessen','Spät gegessen','Alkohol','Wenig Schlaf','Krank','Urlaub'].map(t=>`<button class="${tags.includes(t)?'on':''}" data-act="tag" data-t="${t}" aria-pressed="${tags.includes(t)}">${t}</button>`).join('')}</div>
     <p class="sub" style="margin:0">Den Zyklus musst du hier nicht angeben, den rechnet die App selbst mit.</p>
-    <button class="btn btn-p wide" data-act="savew">Speichern</button>`;
+    <button class="btn btn-p wide" data-act="savew">Speichern</button>
+    ${wAt(TODAY)&&wAt(TODAY).v!=null?`<button class="btn btn-q wide" data-act="wdel">${sh.confirm?'Wirklich löschen? Nochmal tippen':'Heutigen Wert löschen'}</button>`:''}`;
   }
   if(sh.type==='perpick'){
     label='Periodenbeginn eintragen';
@@ -1020,7 +1300,8 @@ function vSheet(){
     body=`<div class="sheet-h"><div><div class="eyebrow">${dlong(TODAY)}${CYC?' · Zyklustag '+CYC.cd:''}</div><h3>Maße</h3></div><button class="iconbtn" data-act="close" aria-label="Schließen">${ic('x',22)}</button></div>
     <div class="massedit"><label><span>Taille cm</span><input id="m-t" inputmode="decimal" value="${last&&last[1]?nf(last[1]):''}" placeholder="?"></label><label><span>Hüfte cm</span><input id="m-h" inputmode="decimal" value="${last&&last[2]?nf(last[2]):''}" placeholder="?"></label></div>
     <p class="sub" style="margin:0">Taille: auf Höhe des Bauchnabels, entspannt ausatmen. Hüfte: an der breitesten Stelle. Morgens, vor dem Frühstück.${CYC&&(CYC.cd<5||CYC.cd>10)?' Am vergleichbarsten sind die Werte an Zyklustag 5 bis 10.':''}</p>
-    <button class="btn btn-p wide" data-act="savemass">Speichern</button>`;
+    <button class="btn btn-p wide" data-act="savemass">Speichern</button>
+    ${(S.state.mass||[]).some(x=>x[0]===TODAY)?`<button class="btn btn-q wide" data-act="mdel">${sh.confirm?'Wirklich löschen? Nochmal tippen':'Heutige Maße löschen'}</button>`:''}`;
   }
   if(sh.type==='extra'){
     label='Eigene Abweichung';
@@ -1047,6 +1328,55 @@ function vSheet(){
     <label class="fld"><span>Notiz, wenn du magst</span><input id="sp-note" value="${esc(sh.note||'')}" placeholder="Zum Beispiel: Beine, ging gut"></label>
     <button class="btn btn-p wide" data-act="spsave">Speichern</button>`;
   }
+  if(sh.type==='fotoset'){
+    label='Fotos vom '+dm(sh.d);const z=cdAt(sh.d);
+    body=`<div class="sheet-h"><div><div class="eyebrow">${fmtD(sh.d)}${z?' · Zyklustag '+z:''}</div><h3>Fotos</h3></div><button class="iconbtn" data-act="close" aria-label="Schließen">${ic('x',22)}</button></div>
+    ${fotoSet(sh.d,true)}
+    <button class="btn btn-s wide" data-act="fotogal">${ic('plus',18)}Aus der Galerie</button>
+    <p class="sub" style="margin:0;font-size:13px">Tipp auf eine Ansicht, um sie aufzunehmen. Gleiche Stelle, gleiches Licht, morgens vor dem Frühstück.${z&&(z<5||z>10)?' Am vergleichbarsten sind Fotos an Zyklustag 5 bis 10.':''}</p>
+    ${fotoDates().length>=2&&fotoDates().includes(sh.d)?`<button class="btn btn-s wide" data-act="fotos" data-v="alle" data-a="${sh.d}" data-b="${sh.d}">${sh.d===fotoDates()[0]?'Mit dem neuesten Termin vergleichen':'Mit dem ersten Termin vergleichen'}</button>`:''}`;
+  }
+  if(sh.type==='fotoneu'){
+    label='Fotos aus der Galerie';
+    body=`<div class="sheet-h"><div><div class="eyebrow">${sh.items.length} ${sh.items.length===1?'Foto':'Fotos'}</div><h3>Aus der Galerie</h3></div><button class="iconbtn" data-act="close" aria-label="Schließen">${ic('x',22)}</button></div>
+    <p class="sub" style="margin:0">Datum und Ansicht stehen schon drin, nach Aufnahmetag und Reihenfolge (vorne, Seite, hinten, Pose). Stimmt etwas nicht, stell es hier richtig.</p>
+    <div class="fneu">${sh.items.map((x,i)=>`<div class="fnrow"><img src="${x.url}" alt="Foto ${i+1}"><div><label class="fld"><span>${x.exif?'Aufgenommen':'Datum (geschätzt)'}</span><input type="date" data-fi="${i}" value="${x.d}" max="${TODAY}"></label>
+      <div class="seg sm" role="group" aria-label="Ansicht von Foto ${i+1}">${ANS.map(([v,n])=>`<button class="${x.v===v?'on':''}" data-act="fnv" data-i="${i}" data-v="${v}" aria-pressed="${x.v===v}">${n}</button>`).join('')}</div></div></div>`).join('')}</div>
+    <button class="btn btn-p wide" data-act="fotoneusave">${sh.busy?'Wird gespeichert …':sh.items.length===1?'Foto speichern':sh.items.length+' Fotos speichern'}</button>
+    <div class="foot">${ic('sync',16)}Landet in Google Drive im Ordner „Kompass Fotos“ und auf diesem Handy.</div>`;
+  }
+  if(sh.type==='fotos'){
+    const v=sh.v!=='alle'&&fotoDates(sh.v).length?sh.v:'alle',l=fotoDates(v),da=l.includes(sh.da)?sh.da:l[0],db=l.includes(sh.db)?sh.db:l[l.length-1];label='Fotos vergleichen';
+    const opt=sel=>l.map(z=>`<option value="${z}" ${z===sel?'selected':''}>${dm(z)}${String(z).slice(0,4)!==TODAY.slice(0,4)?String(z).slice(0,4):''}</option>`).join('');
+    const kg=z=>{const w=wAt(z);return w&&w.v!=null?' · '+nf(w.v)+' kg':''};
+    const tabs=`<div class="seg sm" role="tablist" aria-label="Ansicht">${ANS.concat([['alle','Alle']]).map(([k,n])=>`<button role="tab" aria-selected="${k===v}" class="${k===v?'on':''}" data-act="fotos" data-v="${k}" data-a="${da}" data-b="${db}" ${k==='alle'||fotoDates(k).length?'':'disabled'}>${n}</button>`).join('')}</div>`;
+    const a=v==='alle'?null:fotoOf(da,v),b=v==='alle'?null:fotoOf(db,v);
+    let mid;
+    if(v==='alle')mid=`<div class="cmp4"><div class="cmp4-k"><span>${dm(da)}${kg(da)}</span><span>${dm(db)}${kg(db)}</span></div>${ANS.map(([k,n])=>{const pa=fotoOf(da,k),pb=fotoOf(db,k);if(!pa&&!pb)return '';
+      const im=(p,z)=>p?`<img src="${p.url}" alt="${n} vom ${dm(z)}">`:`<div class="cmp4-leer">fehlt</div>`;return `<div class="cmp4-r"><b>${n}</b><div>${im(pa,da)}${im(pb,db)}</div></div>`}).join('')}</div>`;
+    else if(l.length<2)mid=`<div class="cmp"><img src="${b.url}" alt="${ANSL[v]} vom ${dm(db)}"><span class="cmp-t r">${dm(db)}${kg(db)}</span></div><p class="sub" style="margin:0">Erst ein Foto in dieser Ansicht. Beim nächsten Termin kannst du hier vergleichen.</p>`;
+    else mid=`<div class="cmp" id="cmp"><img src="${b.url}" alt="${ANSL[v]} vom ${dm(db)}"><img class="cmp-a" src="${a.url}" alt="${ANSL[v]} vom ${dm(da)}" style="clip-path:inset(0 ${100-sh.x}% 0 0)"><i class="cmp-l" style="left:${sh.x}%"></i>
+      <span class="cmp-t l">${dm(da)}${kg(da)}</span><span class="cmp-t r">${dm(db)}${kg(db)}</span></div>
+    <input type="range" id="cmp-x" min="0" max="100" value="${sh.x}" aria-label="Trennlinie verschieben" class="cmp-r">`;
+    body=`<div class="sheet-h"><div><div class="eyebrow">${b?(b.up?'In Google Drive gesichert':'Noch nicht in Drive'):l.length+(l.length===1?' Termin':' Termine')}</div><h3>Vorher und nachher</h3></div><button class="iconbtn" data-act="close" aria-label="Schließen">${ic('x',22)}</button></div>
+    ${tabs}${mid}
+    ${l.length>=2?`<div class="two"><label class="fld"><span>Vorher</span><select id="f-a" data-sel="da">${opt(da)}</select></label><label class="fld"><span>Nachher</span><select id="f-b" data-sel="db">${opt(db)}</select></label></div>`:''}
+    ${b?`<div class="eyebrow">Falsch einsortiert? Das Foto vom ${dm(db)} ist</div><div class="seg sm" role="group" aria-label="Ansicht ändern">${ANS.map(([k,n])=>`<button class="${k===v?'on':''}" data-act="fv" data-id="${b.id}" data-v="${k}" aria-pressed="${k===v}">${n}</button>`).join('')}</div>
+    <button class="btn btn-q wide" data-act="fdel" data-id="${b.id}">${sh.confirm===b.id?'Wirklich löschen? Nochmal tippen':ANSL[v]+' vom '+dm(db)+' löschen'}</button>`:''}`;
+  }
+  if(sh.type==='spinfo'){
+    const x=SPORT.find(y=>y.id===sh.id),run=x&&laeufe().find(y=>y.id===x.id);label='Training';
+    if(!x)body=`<div class="sheet-h"><div><div class="eyebrow">Training</div><h3>Nicht gefunden</h3></div><button class="iconbtn" data-act="close" aria-label="Schließen">${ic('x',22)}</button></div>`;
+    else{const z=cycAt(x.d),zeit=x.start?hmAt(x.start)+(x.end?' bis '+hmAt(x.end):''):'',rr=run?(run.runden||[]).filter(r=>r[0]>=200&&r[1]):[],sp=rr.map(r=>r[1]/(r[0]/1000)),fast=Math.min(...sp),slow=Math.max(...sp);
+      const st=[[x.min||'?','Minuten'],run&&[nf(x.km,x.km%1?1:0),'km'],run&&[fmtT(paceOf(x)),'min/km'],x.hf&&[x.hf,'Ø Puls'+(x.hfmax?', max '+x.hfmax:'')],run&&run.kad&&[run.kad,'Schritte pro min']].filter(Boolean);
+      body=`<div class="sheet-h"><div><div class="eyebrow">${fmtD(x.d)}${zeit?' · '+zeit:''}${x.src==='uhr'||/^uhr-/.test(x.id)?' · Uhr':''}</div><h3>${esc(SPORTS[x.art]?SPORTS[x.art].n:'Sport')}</h3></div><button class="iconbtn" data-act="close" aria-label="Schließen">${ic('x',22)}</button></div>
+      <div class="kv">${st.map(([v,t])=>`<div><span>${t}</span><b>${v}</b></div>`).join('')}</div>
+      ${z?`<div class="sub" style="display:flex;gap:8px;align-items:center"><i class="pdot ${z.ph}"></i>Zyklustag ${z.cd}, ${esc(PH[z.ph].n)}${z.ph==='lut'&&x.hf?'. Ein etwas höherer Puls ist in dieser Phase normal.':''}</div>`:''}
+      ${rr.length?`<div class="eyebrow">Kilometer</div><div class="splits">${rr.map((r,i)=>{const p=sp[i],w=slow>fast?35+65*(slow-p)/(slow-fast):100;return `<div class="split"><span>${r[0]<950?nf(r[0]/1000,2):i+1}</span><span class="sb"><i class="${p===fast&&rr.length>1?'f':''}" style="width:${w.toFixed(0)}%"></i></span><b>${fmtT(p)}</b><small>${r[2]?Math.round(r[2])+' bpm':''}</small></div>`}).join('')}</div>`:''}
+      ${x.note&&!/^von der Uhr/.test(x.note)?`<p class="sub" style="margin:0">${esc(x.note)}</p>`:''}
+      <button class="btn btn-q wide" data-act="spdel2" data-id="${esc(x.id)}">${sh.confirm?'Wirklich löschen? Nochmal tippen':'Eintrag löschen'}</button>
+      ${x.src==='uhr'||/^uhr-/.test(x.id)?`<p class="sub" style="margin:0;font-size:13px">Von der Uhr übernommen. Gelöscht kommt er nicht wieder.</p>`:''}`}
+  }
   if(sh.type==='settings'){
     const e=S.state.eufy||{};label='Einstellungen';
     const last=e.last?new Date(e.last):null;
@@ -1058,7 +1388,8 @@ function vSheet(){
     <article class="card"><div class="eyebrow">Waage · Eufy P3</div>
       <p class="sub" style="margin:0">${!e.on?'Noch keine Zugangsdaten hinterlegt. Sie werden im Apps-Script-Editor unter Projekteinstellungen › Skripteigenschaften ein.':
         e.error?`<span style="color:var(--warn)">Letzter Abruf fehlgeschlagen: ${esc(e.error)}</span>`:`Abruf aktiv, alle 30 Minuten, von deinem eigenen Profil.${last?' Zuletzt am '+last.toLocaleDateString('de-DE')+' um '+last.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+'.':''}`}</p>
-      ${e.on?`<button class="btn btn-s wide sm" data-act="eufy">${ic('scale',18)}Jetzt von der Waage holen</button>`:''}</article>`;
+      ${e.on?`<button class="btn btn-s wide sm" data-act="eufy">${ic('scale',18)}Jetzt von der Waage holen</button>`:''}</article>
+    ${hcCard(sh)}`;
   }
   return `<div class="sheet-wrap"><div class="scrim" data-act="close"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(label)}"><div class="grab"></div><div class="sheet-b gut">${body}</div></div></div>`;
 }
@@ -1066,14 +1397,16 @@ function vSheet(){
 /* ============ Rendern ============ */
 let lastKey='',appEl;
 function tabbar(){
-  const t=[['heute','home','Heute'],['gewicht','scale','Gewicht'],['essen','food','Essen'],['zyklus','ring','Zyklus'],['woche','chart','Woche']];
+  const t=[['heute','home','Heute'],['gewicht','scale','Gewicht'],['essen','food','Essen'],['training','dumbbell','Training'],['wohl','heart','Wohlbefinden']];
   return `<nav class="tabbar" aria-label="Bereiche">${t.map(([k,i,l])=>`<button class="tab ${S.tab===k?'on':''}" data-act="tab" data-tab="${k}" aria-current="${S.tab===k}">${ic(i,24)}${l}</button>`).join('')}</nav>`;
 }
 function render(){
   if(!S.state)return;
   const sc=appEl.querySelector('.scroll');const top=sc?sc.scrollTop:0;
-  const key=S.tab;
-  const views={heute:vHeute,gewicht:vGewicht,essen:vEssen,zyklus:vZyklus,woche:vWoche};
+  if(S.tab==='woche')S.tab='training';if(S.tab==='zyklus'){S.tab='wohl';S.wseg='zyklus'}
+  if(S.dayHeute&&S.tab!=='essen'){S.day=S.dayHeute;S.dayHeute=null}
+  const key=S.tab+(S.tab==='wohl'?S.wseg:'');
+  const views={heute:vHeute,gewicht:vGewicht,essen:vEssen,training:vTraining,wohl:vWohl};
   appEl.innerHTML=`<div class="scroll">${views[S.tab]()}</div>${tabbar()}`+vSheet()+(S.toast?`<div class="toast ${S.toast.err?'err':''}" role="status">${ic(S.toast.err?'warn':'check',20,2.5)}<span>${esc(S.toast.msg)}</span></div>`:'');
   const sc2=appEl.querySelector('.scroll');if(sc2&&key===lastKey)sc2.scrollTop=top;lastKey=key;
   mountCharts();updateSyncChip();
@@ -1140,14 +1473,18 @@ function setPeriode(d,an){
   LS.set('state',st);ingest(st);enqueue('savePeriode',[d,!!an],'p-'+d);
 }
 const A={
- tab:d=>{if(d.r){S.range=d.r;LS.set('range',d.r)}S.tab=d.tab;S.sheet=null;render();const sc=appEl.querySelector('.scroll');if(sc)sc.scrollTop=0},
+ tab:d=>{if(d.r){S.range=d.r;LS.set('range',d.r)}if(d.seg)S.wseg=d.seg;else if(d.tab==='wohl'&&S.tab!=='wohl')S.wseg='zyklus';S.tab=d.tab;S.sheet=null;render();const sc=appEl.querySelector('.scroll');if(sc)sc.scrollTop=0},
  settings:()=>{S.sheet={type:'settings'};render()},
  reload:()=>{S.sheet=null;reload(false)},
  eufy:async()=>{toast('Frage die Waage ab …');try{const r=await api('eufyAbrufen');await reload(true);toast(String(r))}catch(e){toast('Abruf fehlgeschlagen: '+(e.message||e),true)}},
  range:d=>{S.range=d.r;LS.set('range',S.range);render()},
  day:d=>{S.day.type=d.d;saveDay();render()},
  eat:d=>{const m=S.day.meals[d.m]=S.day.meals[d.m]||{};m.eaten=!m.eaten;saveDay();render()},
- alt:d=>{const m=S.day.meals[d.m]=S.day.meals[d.m]||{};m.alt=+d.k;saveDay();render()},
+ alt:d=>{const m=S.day.meals[d.m]=S.day.meals[d.m]||{};const pl=curPlan();const c=pl&&chosen(+d.m,pl.meals[+d.m]);m.alt=+d.k;if(c&&c.opts[+d.k])m.oid=oidOf(c.opts[+d.k]);m.skip=[];saveDay();render()},
+ skip:d=>{const pl=curPlan();if(!pl)return;const m=S.day.meals[d.m]=S.day.meals[d.m]||{};const c=chosen(+d.m,pl.meals[+d.m]);if(!m.oid)m.oid=oidOf(c.base);
+   const l=(m.skip||[]).filter(n=>c.base.items.some(i=>i[0]===n));const k=l.indexOf(d.n);k>=0?l.splice(k,1):l.push(d.n);m.skip=l;saveDay();render()},
+ esstag:d=>{essTag(d.d)},
+
  supp:d=>{S.day.supps[d.id]=!S.day.supps[d.id];saveDay();render()},
  water:d=>{S.day.water=Math.max(0,Math.min(8,S.day.water+ +d.v));saveDay();render()},
  chk:d=>{const v=+d.v;S.day.check[d.k]=S.day.check[d.k]===v?undefined:v;if(S.day.check[d.k]===undefined)delete S.day.check[d.k];saveDay();render()},
@@ -1164,6 +1501,44 @@ const A={
    const tags=S.sheet.tags;S.sheet=null;
    const st=S.state;st.weights=st.weights.filter(w=>w[0]!==TODAY);const old=wAt(TODAY);st.weights.push([TODAY,v,old?old.fat:null,old?old.mus:null,'manuell',tags.join(', ')]);LS.set('state',st);ingest(st);
    enqueue('saveWeight',[TODAY,v,tags],'w-'+TODAY);toast(`${nf(v)} kg gespeichert · Trend ${nf(trendAt(TODAY))} kg`)},
+ fslot:d=>{const sh=S.sheet;if(sh&&sh.type==='tagebuch'){const t=document.getElementById('tb-note');if(t)sh.note=t.value}const v=d.v,dd=d.d,i=document.createElement('input');i.type='file';i.accept='image/*';
+   i.onchange=async()=>{const file=i.files&&i.files[0];if(!file)return;toast(ANSL[v]+' wird gespeichert …');
+     try{const b=await shrinkFoto(file),alt=fotoOf(dd,v);await FDB.put({id:'f'+Date.now().toString(36),d:dd,v,b,up:null});if(alt)await fotoWeg(alt);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+       await loadFotos();render();const fehlt=ANS.filter(([k])=>!fotoOf(dd,k)).map(x=>x[1]);toast(fehlt.length?ANSL[v]+' gespeichert. Fehlt noch: '+fehlt.join(', '):'Alle vier Ansichten gespeichert');fotoSync()}catch(e){toast('Foto konnte nicht gespeichert werden: '+(e.message||e),true)}};
+   i.click()},
+ fnv:d=>{const x=S.sheet&&S.sheet.items&&S.sheet.items[+d.i];if(x){x.v=d.v;render()}},
+ fv:async d=>{const r=(await FDB.all()).find(x=>x.id===d.id);if(!r||!ANSL[d.v])return;r.v=d.v;await FDB.put(r);
+   if(r.up){enqueue('fotoAendern',[r.id,r.d,r.v],'fv-'+r.id);const sf=S.state&&(S.state.fotos||[]).find(x=>x.id===r.id);if(sf){sf.v=r.v;LS.set('state',S.state)}}
+   await loadFotos();S.sheet.v=d.v;S.sheet.db=r.d;S.sheet.confirm=null;render();toast('Als '+ANSL[d.v]+' einsortiert')},
+ fotogal:()=>{if(S.sheet&&S.sheet.type==='tagebuch'){const t=document.getElementById('tb-note');if(t)S.sheet.note=t.value}const back=S.sheet;
+   const i=document.createElement('input');i.type='file';i.accept='image/*';i.multiple=true;
+   i.onchange=async()=>{const fs=[...(i.files||[])].slice(0,12);if(!fs.length)return;const items=[];
+     for(const f of fs){const ex=await exifDatum(f);const lm=f.lastModified?iso(f.lastModified+3600e3):TODAY;items.push({file:f,url:URL.createObjectURL(f),d:ex||(lm>TODAY?TODAY:lm),exif:!!ex,t:f.lastModified||0})}
+     items.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.t-b.t);const used={};
+     for(const x of items){const u=used[x.d]||(used[x.d]=ANS.filter(([k])=>fotoOf(x.d,k)).map(y=>y[0]));const frei=ANS.find(([k])=>!u.includes(k));x.v=frei?frei[0]:'pose';u.push(x.v)}
+     S.sheet={type:'fotoneu',items,back:back&&back.type==='fotoset'?back:null};render()};
+   i.click()},
+ fotoneusave:async()=>{const sh=S.sheet;if(!sh||sh.busy)return;sh.busy=true;render();let n=0;
+   try{for(const x of sh.items){const b=await shrinkFoto(x.file);await FDB.put({id:'f'+Date.now().toString(36)+n,d:x.d,v:x.v||'vorne',b,up:null});URL.revokeObjectURL(x.url);n++}
+     try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+     await loadFotos();S.sheet=sh.back||null;render();toast(n===1?'Foto gespeichert':n+' Fotos gespeichert');fotoSync()}
+   catch(e){sh.busy=false;render();toast('Fotos konnten nicht gespeichert werden: '+(e.message||e),true)}},
+ fotos:d=>{if(!FOTOS||!FOTOS.length)return;let v=d.v||'alle';if(v!=='alle'&&!fotoDates(v).length)v='alle';const l=fotoDates(v);
+   let da=l.includes(d.a)?d.a:l[0],db=l.includes(d.b)?d.b:l[l.length-1];
+   if(da===db&&l.length>=2){if(db===l[0])db=l[l.length-1];else da=l[0]}   // Termin gegen den ersten, der erste gegen den neuesten
+   S.sheet={type:'fotos',v,da,db,x:(S.sheet&&S.sheet.type==='fotos'&&S.sheet.x)||50};render()},
+ fdel:async d=>{if(S.sheet.confirm!==d.id){S.sheet.confirm=d.id;render();return}const f=(FOTOS||[]).find(x=>x.id===d.id),v=S.sheet.v;if(f)await fotoWeg(f);await loadFotos();S.sheet=null;if(FOTOS.length)A.fotos({v});else render();toast('Foto gelöscht')},
+ fotoset:d=>{S.sheet={type:'fotoset',d:d.d||TODAY};render()},
+ wdel:()=>{const sh=S.sheet;if(!sh.confirm){sh.confirm=true;render();return}S.sheet=null;const st=S.state;st.weights=st.weights.filter(w=>w[0]!==TODAY);LS.set('state',st);ingest(st);enqueue('deleteWeight',[TODAY],'w-'+TODAY);render();toast('Heutiges Gewicht gelöscht')},
+ mdel:()=>{const sh=S.sheet;if(!sh.confirm){sh.confirm=true;render();return}S.sheet=null;const st=S.state;st.mass=(st.mass||[]).filter(x=>x[0]!==TODAY);LS.set('state',st);ingest(st);enqueue('deleteMass',[TODAY],'m-'+TODAY);render();toast('Heutige Maße gelöscht')},
+ hcurl:async()=>{try{const k=await api('hcKoppeln'),c=LS.get('conf',null);S.state.hc=Object.assign({},S.state.hc,{on:true});if(S.sheet&&S.sheet.type==='settings'){S.sheet.hcUrl=c.u+(c.u.includes('?')?'&':'?')+'hc='+encodeURIComponent(k);render()}}catch(e){toast('Adresse nicht erzeugt: '+(e.message||e),true)}},
+ hccopy:async()=>{const u=S.sheet&&S.sheet.hcUrl;if(!u)return;try{await navigator.clipboard.writeText(u);toast('Adresse kopiert. Jetzt in HC Webhook einfügen.')}catch(e){const i=document.getElementById('hc-url');if(i){i.focus();i.select()}toast('Kopieren ging nicht, die Adresse ist markiert.',true)}},
+ spinfo:d=>{S.sheet={type:'spinfo',id:d.id};render()},
+ spdel2:d=>{const sh=S.sheet;if(!sh.confirm){sh.confirm=true;render();return}const x=SPORT.find(y=>y.id===d.id);S.sheet=null;if(!x){render();return}
+   S.state.sport=(S.state.sport||[]).filter(y=>y.id!==x.id);LS.set('state',S.state);enqueue('saveSport',[JSON.stringify({id:x.id,d:x.d,del:true})],'sp-'+x.id);SPORT=mergeSport(S.state.sport);render();toast(`${SPORTS[x.art]?SPORTS[x.art].n:'Sport'} am ${dm(x.d)} gelöscht`)},
+ flow:d=>{const c=S.day.check,v=+d.v;c.flow=c.flow===v?undefined:v;if(c.flow===undefined)delete c.flow;saveDay();render()},
+ sym:d=>{const c=S.day.check,l=Array.isArray(c.sym)?c.sym:[];const k=l.indexOf(d.k);k>=0?l.splice(k,1):l.push(d.k);if(l.length)c.sym=l;else delete c.sym;saveDay();render()},
+ wseg:d=>{S.wseg=d.s;render();const sc=appEl.querySelector('.scroll');if(sc)sc.scrollTop=0},
  close:()=>{S.sheet=null;render()},
  asplan:d=>{const pl=curPlan();if(!pl)return;dayMeals(pl).forEach(({mi})=>{const x=S.day.meals[mi]=S.day.meals[mi]||{};x.eaten=!d.off});saveDay();render();if(!d.off)toast('Alle Mahlzeiten nach Plan eingetragen')},
  xadd:d=>{const[t,k,f]=EXTRAS[+d.i];S.day.extras.push(f?{t,k,f:true}:{t,k});saveDay();render()},
@@ -1192,8 +1567,13 @@ A.spdel=d=>{const x=SPORT.find(y=>y.id===d.id);if(!x)return;if(A._spArm!==d.id){
 // Löschen eines Periodenbeginns mit zweitem Tippen
 A.perdel=d=>{if(A._delArm===d.d){A._delArm=null;setPeriode(d.d,false);toast(`Beginn am ${dm(d.d)} gelöscht`);return}A._delArm=d.d;toast(`Nochmal tippen, um den ${dm(d.d)} zu löschen`);setTimeout(()=>{if(A._delArm===d.d)A._delArm=null},3500)};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const f=A[t.dataset.act];if(f){e.preventDefault();f(t.dataset,e)}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.fi!=null&&S.sheet&&S.sheet.type==='fotoneu'){const x=S.sheet.items[+t.dataset.fi];if(x&&/^\d{4}-\d{2}-\d{2}$/.test(t.value))x.d=t.value>TODAY?TODAY:t.value;return}if(t.dataset&&t.dataset.sel&&S.sheet&&S.sheet.type==='fotos'){S.sheet[t.dataset.sel]=t.value;S.sheet.confirm=null;render()}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='cmp-x'&&S.sheet){S.sheet.x=+t.value;const a=document.querySelector('.cmp-a'),l=document.querySelector('.cmp-l');if(a)a.style.clipPath='inset(0 '+(100-t.value)+'% 0 0)';if(l)l.style.left=t.value+'%'}});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('tap')){e.preventDefault();e.target.click();return}if(e.key==='Escape'&&S.sheet){S.sheet=null;render()}if(e.key==='Enter'&&e.target.id==='w-input')A.savew();if(e.key==='Enter'&&(e.target.id==='x-k'||e.target.id==='x-t'))A.xsave();if(e.key==='Enter'&&/^sp-/.test(e.target.id||''))A.spsave()});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){flush();if(S.state&&!S.sheet)reload(true)}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){
+  // Über Mitternacht offen geblieben: neu starten, damit nichts beim alten Tag landet
+  if(TODAY&&localToday()>TODAY){location.reload();return}
+  flush();if(S.state&&!S.sheet&&!S.dayHeute)reload(true)}});
 let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(mountCharts,120)});
 
 /* Erster Start: App mit dem Script verbinden */
@@ -1212,10 +1592,15 @@ appEl=document.getElementById('app');
   if(!LS.get('conf',null)){appEl.innerHTML=vSetup();return}
   const cached=LS.get('state',null);
   if(cached){ingest(cached);render()}
-  try{const st=JSON.parse(await api('getState'));LS.set('state',st);ingest(st);render();flush()}
+  loadFotos().then(()=>{if(S.state)render()});
+  try{const st=JSON.parse(await api('getState'));LS.set('state',st);ingest(st);render();flush();fotoSync()}
   catch(e){if(!cached)appEl.innerHTML=`<div class="boot"><div class="mark">Lo<span>tus</span></div><p class="sub" style="max-width:300px">Die Daten konnten nicht geladen werden: ${esc(e.message||e)}</p><button class="btn btn-p" onclick="location.reload()">Erneut versuchen</button>${e.auth?'<button class="btn btn-s" onclick="resetLink()">Neu verbinden</button>':''}</div>`;else toast(e.auth?'Schlüssel ungültig. Unter Einstellungen neu verbinden.':'Offline: zeige den letzten Stand',true)}
 })();
-if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator&&location.protocol!=='file:'){
+  let hatteSW=!!navigator.serviceWorker.controller,sichtbar=Date.now();
+  const neuStart=()=>{if(S.updReady&&!S.sheet&&!S.dayHeute&&!S.syncing&&!fotoLauf&&document.visibilityState==='visible'&&Date.now()-sichtbar<15000)location.reload()};
+  navigator.serviceWorker.register('sw.js').then(r=>{document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;sichtbar=Date.now();if(S.updReady)neuStart();else r.update().catch(()=>{})})}).catch(()=>{});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hatteSW){hatteSW=true;return}S.updReady=true;neuStart()})}
 </script>
 </body>
 </html>
