@@ -1226,7 +1226,8 @@ function vErholung(){
     ${last?`<article class="card"><div class="eyebrow">Letzte Nacht · ${fmtD(last.d)}${cycAt(last.d)?' · Zyklustag '+cycAt(last.d).cd:''}</div>
       <div class="wrow" style="align-items:baseline"><div class="big">${hmin(last.schlaf)}<small>Stunden</small></div><div class="sub" style="text-align:right">${last.von&&last.bis?last.von+' bis '+last.bis:''}</div></div>
       ${last.tief!=null?`<div class="sub">Tiefschlaf ${hmin(last.tief)} · REM ${hmin(last.rem||0)}${last.wach?' · wach '+hmin(last.wach):''}</div>`:''}
-      ${ruhe(last)?`<div class="sub">${esc(nachtText(last))}</div>`:''}</article>`:''}
+      ${ruhe(last)?`<div class="sub">${esc(nachtText(last))}</div>`:''}
+      ${last.o2||last.atem||last.haut!=null?`<div class="sub">${[last.o2?'Sauerstoff '+last.o2+' %':'',last.atem?'Atmung '+nf(last.atem,1)+' pro Minute':'',last.haut!=null?'Haut '+(last.haut>0?'+':last.haut<0?'−':'±')+nf(Math.abs(last.haut),1)+' °C zum Normalwert':''].filter(Boolean).join(' · ')}</div>`:''}</article>`:''}
     <div class="kv"><div><span>Schlaf, 7 Nächte</span><b>${s7.length?hmin(avg(s7.map(x=>x.schlaf))):'?'}</b></div><div><span>4 Wochen</span><b>${s28.length?hmin(avg(s28.map(x=>x.schlaf))):'?'}</b></div><div><span>Tiefschlaf</span><b>${s7.some(x=>x.tief!=null)?hmin(avg(s7.filter(x=>x.tief!=null).map(x=>x.tief))):'?'}</b></div></div>
     ${sl.length?`<div class="sec-t"><h3>Schlaf</h3><small>Farbpunkt: Zyklusphase</small></div><article class="card" style="gap:6px">
       ${sl.map(x=>{const z=cycAt(x.d),rest=x.tief!=null?Math.max(0,x.schlaf-(x.tief||0)-(x.rem||0)):x.schlaf,seg=(v,c)=>v>0?`<i class="${c}" style="width:${v/mx*100}%"></i>`:'';
@@ -1275,12 +1276,13 @@ function hcCard(sh){const h=S.state.hc||{},hl=h.last?new Date(h.last):null;
 /** Garmin: persönlicher API-Schlüssel für HRV, Temperatur, Zyklus und Kilometerzeiten */
 function garminCard(sh){const g=S.state.garmin||{},gl=g.last?new Date(g.last):null,feld=!g.on||sh.garminNeu;
   return `<article class="card"><div class="eyebrow">Garmin · persönlicher Schlüssel</div>
-    <p class="sub" style="margin:0">${g.on&&!sh.garminNeu?(g.err?`<span style="color:var(--warn)">${esc(g.err)}</span>`:`Garmin hat den Schlüssel angenommen${gl?', zuletzt geprüft am '+gl.toLocaleDateString('de-DE')+' um '+gl.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}):''}. HRV, Hauttemperatur, Zyklus und Kilometerzeiten kommen mit dem nächsten Update dazu.`)
+    <p class="sub" style="margin:0">${g.on&&!sh.garminNeu?(g.err?`<span style="color:var(--warn)">${esc(g.err)}</span>`:`Verbunden. Lotus holt alle zwei Stunden HRV, Hauttemperatur, Sauerstoff, Zyklus und Kilometerzeiten bei Garmin ab${g.abruf?', zuletzt am '+new Date(g.abruf).toLocaleDateString('de-DE')+' um '+new Date(g.abruf).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}):''}.`)
       :'Damit holt Lotus auch HRV, Hauttemperatur, Zyklus und Kilometerzeiten direkt bei Garmin ab. Den Schlüssel legst du unter connect.garmin.com an: Einstellungen, „Personal API“, „Create Key“, Laufzeit 1 Jahr.'}</p>
     ${feld?`<label class="fld"><span>Schlüssel aus Garmin Connect</span><input id="garmin-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="hier einfügen"></label>
       <button class="btn btn-p wide sm" data-act="garminsave">${ic('check',18)}Speichern und prüfen</button>
       <p class="sub" style="margin:0;font-size:13px">Der Schlüssel wird nur in deinem Script gespeichert. Nicht per WhatsApp oder Mail verschicken.</p>`
-      :`<button class="btn btn-s wide sm" data-act="garmintest">${ic('sync',18)}Verbindung prüfen</button>
+      :`<button class="btn btn-s wide sm" data-act="garminholen">${ic('sync',18)}Jetzt bei Garmin abrufen</button>
+      <button class="link" style="justify-self:start" data-act="garmintest">Verbindung prüfen</button>
       <div style="display:flex;gap:16px;flex-wrap:wrap"><button class="link" data-act="garminneu">Neuen Schlüssel einfügen</button><button class="link" data-act="garmindel">${sh.confirmG?'Wirklich entfernen? Nochmal tippen':'Schlüssel entfernen'}</button></div>`}</article>`}
 
 /* ============ Sheets ============ */
@@ -1554,6 +1556,7 @@ const A={
  garminsave:async()=>{const i=document.getElementById('garmin-key'),k=(i&&i.value||'').trim();if(!k){if(i)i.focus();return}if(/\s/.test(k)||k.length<20){toast('Der Schlüssel sieht unvollständig aus. Kopier ihn nochmal ganz aus Garmin Connect.',true);return}
    toast('Prüfe den Schlüssel bei Garmin …');try{const r=await api('garminEinrichten',k);if(i)i.value='';S.sheet.garminNeu=false;await reload(true);toast(String(r),/^Fehler/.test(r))}catch(e){toast('Speichern fehlgeschlagen: '+(e.message||e),true)}},
  garmintest:async()=>{toast('Prüfe die Verbindung zu Garmin …');try{const r=await api('garminTesten');await reload(true);toast(String(r),/^Fehler/.test(r))}catch(e){toast('Prüfen fehlgeschlagen: '+(e.message||e),true)}},
+ garminholen:async()=>{toast('Hole die Daten bei Garmin, das dauert etwa eine halbe Minute …');try{const r=await api('garminAbrufen');await reload(true);toast(String(r),/^Fehler/.test(r))}catch(e){toast('Abruf fehlgeschlagen: '+(e.message||e),true)}},
  garminneu:()=>{S.sheet.garminNeu=true;render();setTimeout(()=>{const i=document.getElementById('garmin-key');if(i)i.focus()},50)},
  garmindel:async()=>{const sh=S.sheet;if(!sh.confirmG){sh.confirmG=true;render();return}try{await api('garminTrennen');sh.confirmG=false;await reload(true);toast('Garmin-Schlüssel entfernt')}catch(e){toast('Entfernen fehlgeschlagen: '+(e.message||e),true)}},
  close:()=>{S.sheet=null;render()},
