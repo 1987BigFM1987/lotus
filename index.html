@@ -952,7 +952,7 @@ function vHeute(){
   <div class="stack gut">
     ${frauHinweise().filter(h=>h.k==='reds').map(h=>coach(h.t,`<b>${esc(h.b)}</b>${esc(h.x)}`)).join('')}
     ${slab}
-    ${(g=>g&&g.schlaf&&g.d>=addD(TODAY,-1)?`<article class="card tap"${tapTo('wohl','Schlaf und Erholung öffnen','erholung')}><div class="card-h"><span class="eyebrow">Letzte Nacht · Uhr</span>${goArrow()}</div><div class="wrow"><div><div class="big">${hmin(g.schlaf)}<small>Stunden</small></div><div class="sub">${g.von&&g.bis?g.von+' bis '+g.bis:''}${ruhe(g)?' · '+esc(nachtText(g)):''}</div></div>${ic('moon',28)}</div></article>`:'')(GH().filter(x=>x.schlaf).pop())}
+    ${(g=>g&&g.schlaf&&g.d>=addD(TODAY,-1)?`<article class="card tap"${tapTo('wohl','Schlaf und Erholung öffnen','erholung')}><div class="card-h"><span class="eyebrow">Letzte Nacht · Uhr</span>${goArrow()}</div><div class="wrow"><div><div class="big">${hmin(g.schlaf)}<small>Stunden</small></div><div class="sub">${g.von&&g.bis?g.von+' bis '+g.bis:''}${g.score?' · Schlafwert '+g.score:''}${ruhe(g)?' · '+esc(nachtText(g)):''}</div></div>${ic('moon',28)}</div></article>`:'')(GH().filter(x=>x.schlaf).pop())}
     <article class="card tap"${tapTo('gewicht','Gewicht öffnen')}>
       <div class="card-h"><span class="eyebrow">Gewicht</span><span class="go"><button class="link" data-act="weigh">${w&&w.v!=null?'Ändern':'Eintragen'}</button>${ic('right',18)}</span></div>
       <div class="wrow">
@@ -1124,7 +1124,7 @@ function vEssen(){
 
 /** Läufe: Sport-Einträge mit Strecke, dazu die Runden der Uhr, wenn sie zum Lauf passen */
 function laeufe(){const u=(S.state.uhr||[]);return SPORT.filter(x=>x.art==='lauf'&&x.km>0&&x.min>0).map(x=>{const w=u.find(y=>(x.id==='uhr-'+y.id)||(x.start&&y.s&&Math.abs(x.start-y.s)<15*60e3));
-  return Object.assign({},x,{runden:w?w.runden:[],kad:w?w.kad:null,uhr:w||null})})}
+  return Object.assign({},x,{runden:w?w.runden:[],kad:w?w.kad:null,best:w&&w.best||[],uhr:w||null})})}
 const paceOf=x=>x.min*60/x.km;
 function sportZeile(x){const lauf=x.art==='lauf'&&x.km>0&&x.min>0;
   return `<button class="lrow" data-act="spinfo" data-id="${esc(x.id)}" aria-label="${esc(sportLabel(x))} am ${dm(x.d)} öffnen"><span class="li">${ic(SPORTS[x.art]?SPORTS[x.art].ic:'bolt',20)}</span>
@@ -1224,7 +1224,7 @@ function vErholung(){
   return `${wohlKopf()}
   <div class="stack gut">
     ${last?`<article class="card"><div class="eyebrow">Letzte Nacht · ${fmtD(last.d)}${cycAt(last.d)?' · Zyklustag '+cycAt(last.d).cd:''}</div>
-      <div class="wrow" style="align-items:baseline"><div class="big">${hmin(last.schlaf)}<small>Stunden</small></div><div class="sub" style="text-align:right">${last.von&&last.bis?last.von+' bis '+last.bis:''}</div></div>
+      <div class="wrow" style="align-items:baseline"><div class="big">${hmin(last.schlaf)}<small>Stunden</small></div><div class="sub" style="text-align:right">${last.von&&last.bis?last.von+' bis '+last.bis:''}${last.score?`<br>Schlafwert <b style="color:var(--ink)">${last.score}</b>`:''}</div></div>
       ${last.tief!=null?`<div class="sub">Tiefschlaf ${hmin(last.tief)} · REM ${hmin(last.rem||0)}${last.wach?' · wach '+hmin(last.wach):''}</div>`:''}
       ${ruhe(last)?`<div class="sub">${esc(nachtText(last))}</div>`:''}
       ${last.o2||last.atem||last.haut!=null?`<div class="sub">${[last.o2?'Sauerstoff '+last.o2+' %':'',last.atem?'Atmung '+nf(last.atem,1)+' pro Minute':'',last.haut!=null?'Haut '+(last.haut>0?'+':last.haut<0?'−':'±')+nf(Math.abs(last.haut),1)+' °C zum Normalwert':''].filter(Boolean).join(' · ')}</div>`:''}</article>`:''}
@@ -1386,6 +1386,7 @@ function vSheet(){
       <div class="kv">${st.map(([v,t])=>`<div><span>${t}</span><b>${v}</b></div>`).join('')}</div>
       ${z?`<div class="sub" style="display:flex;gap:8px;align-items:center"><i class="pdot ${z.ph}"></i>Zyklustag ${z.cd}, ${esc(PH[z.ph].n)}${z.ph==='lut'&&x.hf?'. Ein etwas höherer Puls ist in dieser Phase normal.':''}</div>`:''}
       ${rr.length?`<div class="eyebrow">Kilometer</div><div class="splits">${rr.map((r,i)=>{const p=sp[i],w=slow>fast?35+65*(slow-p)/(slow-fast):100;return `<div class="split"><span>${r[0]<950?nf(r[0]/1000,2):i+1}</span><span class="sb"><i class="${p===fast&&rr.length>1?'f':''}" style="width:${w.toFixed(0)}%"></i></span><b>${fmtT(p)}</b><small>${r[2]?Math.round(r[2])+' bpm':''}</small></div>`}).join('')}</div>`:''}
+      ${run&&run.best&&run.best.length?`<div class="eyebrow">Schnellste Abschnitte</div><div class="kv">${run.best.map(([n,t])=>`<div><span>${esc(n)}</span><b>${fmtT(t)}</b></div>`).join('')}</div>`:''}
       ${x.note&&!/^von der Uhr/.test(x.note)?`<p class="sub" style="margin:0">${esc(x.note)}</p>`:''}
       <button class="btn btn-q wide" data-act="spdel2" data-id="${esc(x.id)}">${sh.confirm?'Wirklich löschen? Nochmal tippen':'Eintrag löschen'}</button>
       ${x.src==='uhr'||/^uhr-/.test(x.id)?`<p class="sub" style="margin:0;font-size:13px">Von der Uhr übernommen. Gelöscht kommt er nicht wieder.</p>`:''}`}

@@ -1,5 +1,5 @@
 /* Lotus · Offline-Speicher. Die App startet aus dem Cache und holt Updates im Hintergrund. */
-const V = 'fsa-6';   // eigener Name: eine zweite App liegt auf derselben Domain
+const V = 'fsa-7';   // eigener Name: eine zweite App liegt auf derselben Domain
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
