@@ -1272,6 +1272,17 @@ function hcCard(sh){const h=S.state.hc||{},hl=h.last?new Date(h.last):null;
       <p class="sub" style="margin:0;font-size:13px">In HC Webhook einen Webhook anlegen und die Adresse einfügen. Datenarten: Schlaf, Herzfrequenz, Ruheherzfrequenz, Herzfrequenzvariabilität, Schritte, Training, Distanz, Hauttemperatur, Menstruation. Alle 30 Minuten senden reicht. Die Adresse enthält deinen Schlüssel, gib sie nicht weiter.</p>`
       :`<button class="btn btn-s wide sm" data-act="hcurl">${ic('sync',18)}${h.on?'Adresse nochmal anzeigen':'Adresse für HC Webhook erzeugen'}</button>`}</article>`}
 
+/** Garmin: persönlicher API-Schlüssel für HRV, Temperatur, Zyklus und Kilometerzeiten */
+function garminCard(sh){const g=S.state.garmin||{},gl=g.last?new Date(g.last):null,feld=!g.on||sh.garminNeu;
+  return `<article class="card"><div class="eyebrow">Garmin · persönlicher Schlüssel</div>
+    <p class="sub" style="margin:0">${g.on&&!sh.garminNeu?(g.err?`<span style="color:var(--warn)">${esc(g.err)}</span>`:`Garmin hat den Schlüssel angenommen${gl?', zuletzt geprüft am '+gl.toLocaleDateString('de-DE')+' um '+gl.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}):''}. HRV, Hauttemperatur, Zyklus und Kilometerzeiten kommen mit dem nächsten Update dazu.`)
+      :'Damit holt Lotus auch HRV, Hauttemperatur, Zyklus und Kilometerzeiten direkt bei Garmin ab. Den Schlüssel legst du unter connect.garmin.com an: Einstellungen, „Personal API“, „Create Key“, Laufzeit 1 Jahr.'}</p>
+    ${feld?`<label class="fld"><span>Schlüssel aus Garmin Connect</span><input id="garmin-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="hier einfügen"></label>
+      <button class="btn btn-p wide sm" data-act="garminsave">${ic('check',18)}Speichern und prüfen</button>
+      <p class="sub" style="margin:0;font-size:13px">Der Schlüssel wird nur in deinem Script gespeichert. Nicht per WhatsApp oder Mail verschicken.</p>`
+      :`<button class="btn btn-s wide sm" data-act="garmintest">${ic('sync',18)}Verbindung prüfen</button>
+      <div style="display:flex;gap:16px;flex-wrap:wrap"><button class="link" data-act="garminneu">Neuen Schlüssel einfügen</button><button class="link" data-act="garmindel">${sh.confirmG?'Wirklich entfernen? Nochmal tippen':'Schlüssel entfernen'}</button></div>`}</article>`}
+
 /* ============ Sheets ============ */
 function vSheet(){
   const sh=S.sheet;if(!sh)return'';let body='',label='';
@@ -1389,7 +1400,8 @@ function vSheet(){
       <p class="sub" style="margin:0">${!e.on?'Noch keine Zugangsdaten hinterlegt. Sie werden im Apps-Script-Editor unter Projekteinstellungen › Skripteigenschaften ein.':
         e.error?`<span style="color:var(--warn)">Letzter Abruf fehlgeschlagen: ${esc(e.error)}</span>`:`Abruf aktiv, alle 30 Minuten, von deinem eigenen Profil.${last?' Zuletzt am '+last.toLocaleDateString('de-DE')+' um '+last.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+'.':''}`}</p>
       ${e.on?`<button class="btn btn-s wide sm" data-act="eufy">${ic('scale',18)}Jetzt von der Waage holen</button>`:''}</article>
-    ${hcCard(sh)}`;
+    ${hcCard(sh)}
+    ${garminCard(sh)}`;
   }
   return `<div class="sheet-wrap"><div class="scrim" data-act="close"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(label)}"><div class="grab"></div><div class="sheet-b gut">${body}</div></div></div>`;
 }
@@ -1539,6 +1551,11 @@ const A={
  flow:d=>{const c=S.day.check,v=+d.v;c.flow=c.flow===v?undefined:v;if(c.flow===undefined)delete c.flow;saveDay();render()},
  sym:d=>{const c=S.day.check,l=Array.isArray(c.sym)?c.sym:[];const k=l.indexOf(d.k);k>=0?l.splice(k,1):l.push(d.k);if(l.length)c.sym=l;else delete c.sym;saveDay();render()},
  wseg:d=>{S.wseg=d.s;render();const sc=appEl.querySelector('.scroll');if(sc)sc.scrollTop=0},
+ garminsave:async()=>{const i=document.getElementById('garmin-key'),k=(i&&i.value||'').trim();if(!k){if(i)i.focus();return}if(/\s/.test(k)||k.length<20){toast('Der Schlüssel sieht unvollständig aus. Kopier ihn nochmal ganz aus Garmin Connect.',true);return}
+   toast('Prüfe den Schlüssel bei Garmin …');try{const r=await api('garminEinrichten',k);if(i)i.value='';S.sheet.garminNeu=false;await reload(true);toast(String(r),/^Fehler/.test(r))}catch(e){toast('Speichern fehlgeschlagen: '+(e.message||e),true)}},
+ garmintest:async()=>{toast('Prüfe die Verbindung zu Garmin …');try{const r=await api('garminTesten');await reload(true);toast(String(r),/^Fehler/.test(r))}catch(e){toast('Prüfen fehlgeschlagen: '+(e.message||e),true)}},
+ garminneu:()=>{S.sheet.garminNeu=true;render();setTimeout(()=>{const i=document.getElementById('garmin-key');if(i)i.focus()},50)},
+ garmindel:async()=>{const sh=S.sheet;if(!sh.confirmG){sh.confirmG=true;render();return}try{await api('garminTrennen');sh.confirmG=false;await reload(true);toast('Garmin-Schlüssel entfernt')}catch(e){toast('Entfernen fehlgeschlagen: '+(e.message||e),true)}},
  close:()=>{S.sheet=null;render()},
  asplan:d=>{const pl=curPlan();if(!pl)return;dayMeals(pl).forEach(({mi})=>{const x=S.day.meals[mi]=S.day.meals[mi]||{};x.eaten=!d.off});saveDay();render();if(!d.off)toast('Alle Mahlzeiten nach Plan eingetragen')},
  xadd:d=>{const[t,k,f]=EXTRAS[+d.i];S.day.extras.push(f?{t,k,f:true}:{t,k});saveDay();render()},
